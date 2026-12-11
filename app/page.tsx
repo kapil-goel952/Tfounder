@@ -1,7 +1,14 @@
-
 "use client";
 
 import { useState } from "react";
+import {
+  catalogueSize,
+  getRecommendations,
+  type Budget,
+  type Platform,
+  type Preference,
+  type Recommendation,
+} from "@/lib/recommendations";
 
 const examples = [
   "I want to build a website without spending money",
@@ -12,27 +19,27 @@ const examples = [
 
 export default function Home() {
   const [task, setTask] = useState("");
-  const [budget, setBudget] = useState("Any budget");
-  const [platform, setPlatform] = useState("Any platform");
-  const [preference, setPreference] = useState("No preference");
-  const [submitted, setSubmitted] = useState(false);
+  const [budget, setBudget] = useState<Budget>("Any budget");
+  const [platform, setPlatform] = useState<Platform>("Any platform");
+  const [preference, setPreference] = useState<Preference>("No preference");
+  const [results, setResults] = useState<Recommendation[] | null>(null);
+  const [searchedTask, setSearchedTask] = useState("");
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     if (!task.trim()) return;
 
-    setSubmitted(true);
+    setSearchedTask(task.trim());
+    setResults(getRecommendations({ task: task.trim(), budget, platform, preference }));
   }
 
   function useExample(example: string) {
     setTask(example);
-    setSubmitted(false);
+    setResults(null);
   }
 
   return (
     <main className="min-h-screen bg-[#f8fafc] text-slate-900">
-      {/* Header */}
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <div className="flex items-center gap-3">
@@ -40,59 +47,47 @@ export default function Home() {
               T
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight">
-                ToolCompass
-              </h1>
-              <p className="text-xs text-slate-500">
-                Intelligent Solution Discovery
-              </p>
+              <h1 className="text-xl font-bold tracking-tight">ToolCompass</h1>
+              <p className="text-xs text-slate-500">Intelligent Solution Discovery</p>
             </div>
           </div>
-
           <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700">
-            Early Prototype
+            Recommendation Engine · v1
           </span>
         </div>
       </header>
 
-      {/* Main content */}
-      <section className="mx-auto max-w-4xl px-6 pb-20 pt-20">
+      <section className="mx-auto max-w-4xl px-6 pb-20 pt-16 sm:pt-20">
         <div className="mb-10 text-center">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600 shadow-sm">
             <span className="h-2 w-2 rounded-full bg-blue-500" />
             Discover the right digital solution
           </div>
-
           <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             Stop searching for tools.
             <br />
-            <span className="text-blue-600">
-              Start finding solutions.
-            </span>
+            <span className="text-blue-600">Start finding solutions.</span>
           </h2>
-
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-500">
-            Tell us what you want to accomplish. ToolCompass will help
-            you discover software, AI tools, models, APIs and open-source
-            solutions that fit your needs.
+            Tell us what you want to accomplish. ToolCompass matches your task
+            with software, AI tools and open-source solutions that fit your needs.
           </p>
         </div>
 
-        {/* Search form */}
         <form
           onSubmit={handleSubmit}
           className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/50 sm:p-8"
         >
           <div className="mb-5">
-            <label className="mb-3 block text-sm font-semibold">
+            <label htmlFor="task" className="mb-3 block text-sm font-semibold">
               What are you trying to accomplish?
             </label>
-
             <textarea
+              id="task"
               value={task}
-              onChange={(e) => {
-                setTask(e.target.value);
-                setSubmitted(false);
+              onChange={(event) => {
+                setTask(event.target.value);
+                setResults(null);
               }}
               placeholder="Describe your task, problem or the outcome you want..."
               rows={5}
@@ -102,12 +97,13 @@ export default function Home() {
 
           <div className="mb-6 grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
+              <label htmlFor="budget" className="mb-2 block text-sm font-medium text-slate-700">
                 Budget
               </label>
               <select
+                id="budget"
                 value={budget}
-                onChange={(e) => setBudget(e.target.value)}
+                onChange={(event) => setBudget(event.target.value as Budget)}
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500"
               >
                 <option>Any budget</option>
@@ -116,14 +112,14 @@ export default function Home() {
                 <option>Paid is okay</option>
               </select>
             </div>
-
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
+              <label htmlFor="platform" className="mb-2 block text-sm font-medium text-slate-700">
                 Platform
               </label>
               <select
+                id="platform"
                 value={platform}
-                onChange={(e) => setPlatform(e.target.value)}
+                onChange={(event) => setPlatform(event.target.value as Platform)}
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500"
               >
                 <option>Any platform</option>
@@ -135,14 +131,14 @@ export default function Home() {
                 <option>iOS</option>
               </select>
             </div>
-
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
+              <label htmlFor="preference" className="mb-2 block text-sm font-medium text-slate-700">
                 Preference
               </label>
               <select
+                id="preference"
                 value={preference}
-                onChange={(e) => setPreference(e.target.value)}
+                onChange={(event) => setPreference(event.target.value as Preference)}
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500"
               >
                 <option>No preference</option>
@@ -159,21 +155,17 @@ export default function Home() {
             disabled={!task.trim()}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-4 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Discover solutions
-            <span aria-hidden="true">→</span>
+            Find matching solutions <span aria-hidden="true">→</span>
           </button>
-
           <p className="mt-3 text-center text-xs text-slate-400">
             No account required. Just describe what you need.
           </p>
         </form>
 
-        {/* Example prompts */}
         <div className="mt-8">
           <p className="mb-3 text-sm font-medium text-slate-500">
             Not sure where to start? Try an example:
           </p>
-
           <div className="flex flex-wrap gap-2">
             {examples.map((example) => (
               <button
@@ -188,49 +180,125 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Prototype response */}
-        {submitted && (
-          <section className="mt-8 rounded-2xl border border-blue-200 bg-white p-6 shadow-sm">
-            <div className="mb-4 flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
-              <h3 className="font-semibold">Request captured</h3>
-            </div>
-
-            <p className="mb-5 text-sm text-slate-500">
-              Your input has been collected. The recommendation engine
-              has not been connected yet.
-            </p>
-
-            <div className="space-y-3 rounded-xl bg-slate-50 p-4 text-sm">
+        {results !== null && (
+          <section className="mt-10" aria-live="polite">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-xs font-medium text-slate-400">YOUR TASK</p>
-                <p className="mt-1">{task}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                  Your results
+                </p>
+                <h3 className="mt-1 text-2xl font-bold">Solutions worth exploring</h3>
+                <p className="mt-1 max-w-2xl text-sm text-slate-500">
+                  Matches for: “{searchedTask}”
+                </p>
               </div>
-              <div className="grid gap-3 sm:grid-cols-3">
-                <div>
-                  <p className="text-xs font-medium text-slate-400">BUDGET</p>
-                  <p className="mt-1">{budget}</p>
-                </div>
-                <div>
-                  <p className="text-xs font-medium text-slate-400">PLATFORM</p>
-                  <p className="mt-1">{platform}</p>
-                </div>
-                <div>
-                  <p className="text-xs font-medium text-slate-400">PREFERENCE</p>
-                  <p className="mt-1">{preference}</p>
-                </div>
-              </div>
+              <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-600">
+                {results.length} {results.length === 1 ? "match" : "matches"}
+              </span>
             </div>
 
-            <p className="mt-4 text-xs text-blue-600">
-              Prototype stage: classification and solution matching
-              will be added next.
+            {results.length > 0 ? (
+              <div className="space-y-4">
+                {results.map((tool, index) => (
+                  <article
+                    key={tool.id}
+                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <div className="mb-2 flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-medium text-slate-400">
+                            #{index + 1} · {tool.category}
+                          </span>
+                          {tool.openSource && (
+                            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                              Open source
+                            </span>
+                          )}
+                        </div>
+                        <h4 className="text-lg font-bold">{tool.name}</h4>
+                      </div>
+                      <div className="min-w-20 rounded-xl bg-blue-50 px-3 py-2 text-center">
+                        <p className="text-lg font-bold text-blue-700">{tool.score}</p>
+                        <p className="text-[10px] font-medium uppercase tracking-wide text-blue-600">
+                          Match score
+                        </p>
+                      </div>
+                    </div>
+
+                    <p className="mt-3 text-sm leading-6 text-slate-600">
+                      {tool.description}
+                    </p>
+
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                          Why it matched
+                        </p>
+                        <ul className="space-y-1.5">
+                          {tool.reasons.map((reason) => (
+                            <li key={reason} className="flex gap-2 text-sm text-slate-600">
+                              <span className="text-emerald-600">✓</span>
+                              {reason}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                          Keep in mind
+                        </p>
+                        <ul className="space-y-1.5">
+                          {tool.limitations.map((limitation) => (
+                            <li key={limitation} className="flex gap-2 text-sm text-slate-600">
+                              <span className="text-amber-600">!</span>
+                              {limitation}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                      <div className="flex flex-wrap gap-2 text-xs text-slate-500">
+                        <span className="rounded-full bg-slate-100 px-2.5 py-1">{tool.pricing}</span>
+                        <span className="rounded-full bg-slate-100 px-2.5 py-1">
+                          {tool.platforms.join(" · ")}
+                        </span>
+                      </div>
+                      <a
+                        href={tool.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sm font-semibold text-blue-600 hover:text-blue-800"
+                      >
+                        Visit official website ↗
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
+                <h4 className="font-semibold">No strong matches found</h4>
+                <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-500">
+                  Try describing the outcome in different words, or loosen one of
+                  your budget, platform or preference filters. The sample catalogue
+                  currently contains {catalogueSize} tools.
+                </p>
+              </div>
+            )}
+
+            <p className="mt-4 text-xs leading-5 text-slate-400">
+              Prototype note: these results come from a small local demo catalogue
+              and a keyword-based matching algorithm. Match scores are relevance
+              estimates, not quality ratings. Pricing and feature details are not
+              live-verified.
             </p>
           </section>
         )}
       </section>
 
-      {/* Footer */}
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-slate-400 sm:flex-row">
           <p>© 2026 ToolCompass. Find the right solution.</p>
