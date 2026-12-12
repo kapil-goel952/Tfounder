@@ -7,6 +7,7 @@ import {
   getCatalogueCategories,
   getRecommendations,
   getToolsByCategory,
+  getCatalogueToolById,
   type Budget,
   type CatalogueTool,
   type Platform,
@@ -412,6 +413,12 @@ export default function Home() {
                       </div>
                     </div>
                     <p className="mt-3 text-xs leading-5 text-slate-500">{tool.pricingDetails}</p>
+                    <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-slate-500">
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">Skill level: {tool.expertise}</span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">Deployment: {tool.deployment.join(" · ")}</span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">Inputs: {tool.inputs.slice(0, 4).join(", ")}</span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">Outputs: {tool.outputs.slice(0, 4).join(", ")}</span>
+                    </div>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {tool.capabilities.slice(0, 5).map((capability) => (
                         <span key={capability} className="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] text-blue-700">
@@ -419,8 +426,25 @@ export default function Home() {
                         </span>
                       ))}
                     </div>
-                    <p className="mt-3 text-[11px] text-slate-400">
-                      {tool.lastVerified ? `Sources checked: ${tool.lastVerified}` : "Some product or pricing details still need verification"}
+                    {tool.alternatives.length > 0 && (
+                      <div className="mt-4 text-xs text-slate-500">
+                        <span className="font-semibold text-slate-600">Compare with: </span>
+                        {tool.alternatives.map((alternativeId, index) => {
+                          const alternative = getCatalogueToolById(alternativeId);
+                          if (!alternative) return null;
+                          return (
+                            <span key={alternativeId}>
+                              {index > 0 ? " · " : ""}
+                              <a href={alternative.url} target="_blank" rel="noreferrer" className="font-medium text-blue-600 hover:text-blue-800">
+                                {alternative.name}
+                              </a>
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                    <p className="mt-3 text-[11px] leading-5 text-slate-400">
+                      {tool.lastVerified ? `Sources checked: ${tool.lastVerified}. ${tool.evidenceNote}` : tool.evidenceNote}
                     </p>
                   </article>
                 ))}
