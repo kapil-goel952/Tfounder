@@ -97,7 +97,7 @@ export default function Home() {
                 Explore the catalogue directly. No prompt or AI analysis required.
               </p>
             </div>
-            <span className="text-xs text-slate-400">{catalogueSize} curated tools</span>
+            <span className="text-xs text-slate-400">{catalogueSize} catalogue entries</span>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -115,7 +115,7 @@ export default function Home() {
                 *
               </span>
               <span className="mt-3 block text-sm font-semibold text-slate-900">All tools</span>
-              <span className="mt-1 block text-xs text-slate-500">{catalogueSize} solutions</span>
+              <span className="mt-1 block text-xs text-slate-500">{catalogueSize} entries</span>
             </button>
             {categories.map((category) => {
               const count = getToolsByCategory(category).length;
@@ -178,14 +178,17 @@ export default function Home() {
                         {tool.platforms.join(" · ")}
                       </span>
                     </div>
-                    <a
-                      href={tool.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-4 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-800"
-                    >
-                      Visit official website ↗
-                    </a>
+                    <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+                      <a href={tool.url} target="_blank" rel="noreferrer" className="text-blue-600 hover:text-blue-800">
+                        Official website ↗
+                      </a>
+                      <a href={tool.pricingUrl} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-slate-700">
+                        Pricing details ↗
+                      </a>
+                    </div>
+                    <p className="mt-2 text-[11px] text-slate-400">
+                      {tool.lastVerified ? `Sources checked: ${tool.lastVerified}` : "Some details still need verification"}
+                    </p>
                   </article>
                 ))}
               </div>
