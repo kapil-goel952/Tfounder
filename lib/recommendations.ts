@@ -49,6 +49,7 @@ const intentRules: Array<{ intent: string; phrases: string[] }> = [
   { intent: "deploy-web-apps", phrases: ["deploy my app", "deploy a website", "host my app", "publish my website", "deploy next.js", "deploy react"] },
   { intent: "assist-with-code", phrases: ["help me code", "write code", "coding assistant", "debug code", "explain code", "programming help"] },
   { intent: "research-a-topic", phrases: ["research a topic", "find information", "research online", "find sources", "compare tools", "current information"] },
+  { intent: "work-with-pdf-files", phrases: ["pdf", "pdf files", "edit pdf", "merge pdf", "compress pdf", "convert pdf"] },
   { intent: "research-from-sources", phrases: ["research from documents", "ask questions about pdf", "study from notes", "summarize my sources"] },
   { intent: "write-and-edit-text", phrases: ["write an essay", "write an email", "improve my writing", "write content", "draft text", "rewrite this"] },
   { intent: "summarize-content", phrases: ["summarize", "summary", "make a summary", "shorten this"] },
@@ -151,10 +152,29 @@ function humanize(value: string): string {
 export function getRecommendations(input: SearchRequirements): Recommendation[] {
   const terms = expandTerms(input.task);
   const requestedIntents = findIntentMatches(input.task);
+  const normalizedTask = normalize(input.task);
+  const inferredBudget: Budget =
+    input.budget !== "Any budget"
+      ? input.budget
+      : /without spending money|completely free|free only|no budget|zero budget/.test(normalizedTask)
+        ? "Free only"
+        : /free tool|free software|no-cost|no cost/.test(normalizedTask)
+          ? "Free or freemium"
+          : "Any budget";
+  const inferredPreference: Preference =
+    input.preference !== "No preference"
+      ? input.preference
+      : /open source|open-source/.test(normalizedTask)
+        ? "Open source"
+        : /privacy|offline|local only/.test(normalizedTask)
+          ? "Privacy focused"
+          : /beginner|easy to use|simple to use/.test(normalizedTask)
+            ? "Easy to use"
+            : "No preference";
   const results: Recommendation[] = [];
 
   for (const tool of catalogue) {
-    if (!isAllowedByBudget(tool, input.budget)) continue;
+    if (!isAllowedByBudget(tool, inferredBudget)) continue;
     if (input.platform !== "Any platform" && !tool.platforms.includes(input.platform)) continue;
 
     const searchableText = normalize([
@@ -176,7 +196,7 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
     const termScore = Math.min(42, matchedTerms.length * 6);
     const intentScore = Math.min(48, matchedIntents.length * 24);
     const phraseScore = Math.min(20, exactPhraseMatches.length * 10);
-    const preference = preferenceBonus(tool, input.preference);
+    const preference = preferenceBonus(tool, inferredPreference);
     const score = Math.min(99, termScore + intentScore + phraseScore + preference);
 
     if (score < 12) continue;
@@ -188,7 +208,7 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
     if (matchedTerms.length) {
       reasons.push("Relevant capabilities or terms: " + matchedTerms.slice(0, 4).join(", "));
     }
-    if (input.budget === "Free only" || input.budget === "Free or freemium") {
+    if (inferredBudget === "Free only" || inferredBudget === "Free or freemium") {
       reasons.push(tool.openSource
         ? "No licence fee; self-hosting or operating costs may still apply"
         : "Has a free access option; limits apply");
@@ -196,8 +216,8 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
     if (input.platform !== "Any platform") {
       reasons.push("Supports " + input.platform);
     }
-    if (input.preference !== "No preference" && supportsPreference(tool, input.preference)) {
-      reasons.push("Matches your " + input.preference.toLowerCase() + " preference");
+    if (inferredPreference !== "No preference" && supportsPreference(tool, inferredPreference)) {
+      reasons.push("Matches your " + inferredPreference.toLowerCase() + " preference");
     }
 
     results.push({ ...tool, score, reasons });
