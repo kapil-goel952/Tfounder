@@ -3,8 +3,12 @@
 import { useState } from "react";
 import {
   catalogueSize,
+  getAllCatalogueTools,
+  getCatalogueCategories,
   getRecommendations,
+  getToolsByCategory,
   type Budget,
+  type CatalogueTool,
   type Platform,
   type Preference,
   type Recommendation,
@@ -24,6 +28,14 @@ export default function Home() {
   const [preference, setPreference] = useState<Preference>("No preference");
   const [results, setResults] = useState<Recommendation[] | null>(null);
   const [searchedTask, setSearchedTask] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const categories = getCatalogueCategories();
+  const selectedTools: CatalogueTool[] =
+    selectedCategory === "All tools"
+      ? getAllCatalogueTools()
+      : selectedCategory
+        ? getToolsByCategory(selectedCategory)
+        : [];
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -73,6 +85,110 @@ export default function Home() {
             with software, AI tools and open-source solutions that fit your needs.
           </p>
         </div>
+
+        <section className="mb-14">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                Explore without searching
+              </p>
+              <h3 className="mt-1 text-2xl font-bold">Browse by category</h3>
+              <p className="mt-1 text-sm leading-6 text-slate-500">
+                Explore the catalogue directly. No prompt or AI analysis required.
+              </p>
+            </div>
+            <span className="text-xs text-slate-400">{catalogueSize} curated tools</span>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory(selectedCategory === "All tools" ? null : "All tools")}
+              aria-pressed={selectedCategory === "All tools"}
+              className={`rounded-xl border p-4 text-left transition ${
+                selectedCategory === "All tools"
+                  ? "border-blue-400 bg-blue-50 ring-2 ring-blue-100"
+                  : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/50"
+              }`}
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-700">
+                *
+              </span>
+              <span className="mt-3 block text-sm font-semibold text-slate-900">All tools</span>
+              <span className="mt-1 block text-xs text-slate-500">{catalogueSize} solutions</span>
+            </button>
+            {categories.map((category) => {
+              const count = getToolsByCategory(category).length;
+              const isSelected = selectedCategory === category;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(isSelected ? null : category)}
+                  aria-pressed={isSelected}
+                  className={`rounded-xl border p-4 text-left transition ${
+                    isSelected
+                      ? "border-blue-400 bg-blue-50 ring-2 ring-blue-100"
+                      : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/50"
+                  }`}
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-sm font-bold text-blue-700">
+                    {category.charAt(0).toUpperCase()}
+                  </span>
+                  <span className="mt-3 block text-sm font-semibold text-slate-900">{category}</span>
+                  <span className="mt-1 block text-xs text-slate-500">
+                    {count} {count === 1 ? "tool" : "tools"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {selectedCategory && (
+            <div className="mt-6" aria-live="polite">
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <h4 className="text-lg font-semibold">{selectedCategory}</h4>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory(null)}
+                  className="text-xs font-medium text-blue-600 hover:text-blue-800"
+                >
+                  Close
+                </button>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {selectedTools.map((tool) => (
+                  <article key={tool.id} className="rounded-xl border border-slate-200 bg-white p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h5 className="font-semibold text-slate-900">{tool.name}</h5>
+                      {tool.openSource && (
+                        <span className="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-medium text-emerald-700">
+                          Open source
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">{tool.description}</p>
+                    <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-500">
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">{tool.pricing}</span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">
+                        {tool.platforms.join(" · ")}
+                      </span>
+                    </div>
+                    <a
+                      href={tool.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-4 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-800"
+                    >
+                      Visit official website ↗
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
 
         <form
           onSubmit={handleSubmit}
