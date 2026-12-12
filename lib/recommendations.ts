@@ -180,11 +180,11 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
         ? "Windows"
         : /\blinux\b/.test(normalizedTask)
           ? "Linux"
-          : /\\bmac ?os\\b/.test(normalizedTask)
+          : /\bmac ?os\b/.test(normalizedTask)
             ? "macOS"
             : /\bandroid\b/.test(normalizedTask)
               ? "Android"
-              : /\\bios\\b/.test(normalizedTask)
+              : /\bios\b/.test(normalizedTask)
                 ? "iOS"
                 : /self[ -]?hosted|on[- ]premises/.test(normalizedTask)
                   ? "Self-hosted"
