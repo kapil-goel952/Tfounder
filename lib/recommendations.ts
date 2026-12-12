@@ -171,11 +171,31 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
           : /beginner|easy to use|simple to use/.test(normalizedTask)
             ? "Easy to use"
             : "No preference";
+  const explicitlyRequiresOpenSource = /open source|open-source/.test(normalizedTask);
+  const inferredPlatform: Platform =
+    input.platform !== "Any platform"
+      ? input.platform
+      : /\\bwindows\\b/.test(normalizedTask)
+        ? "Windows"
+        : /\\blinux\\b/.test(normalizedTask)
+          ? "Linux"
+          : /\\bmac ?os\\b/.test(normalizedTask)
+            ? "macOS"
+            : /\\bandroid\\b/.test(normalizedTask)
+              ? "Android"
+              : /\\bios\\b/.test(normalizedTask)
+                ? "iOS"
+                : /self[ -]?hosted|on[- ]premises/.test(normalizedTask)
+                  ? "Self-hosted"
+                  : /\\bapi\\b/.test(normalizedTask)
+                    ? "API"
+                    : "Any platform";
   const results: Recommendation[] = [];
 
   for (const tool of catalogue) {
     if (!isAllowedByBudget(tool, inferredBudget)) continue;
-    if (input.platform !== "Any platform" && !tool.platforms.includes(input.platform)) continue;
+    if (explicitlyRequiresOpenSource && !tool.openSource) continue;
+    if (inferredPlatform !== "Any platform" && !tool.platforms.includes(inferredPlatform)) continue;
 
     const searchableText = normalize([
       tool.category,
@@ -213,8 +233,8 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
         ? "No licence fee; self-hosting or operating costs may still apply"
         : "Has a free access option; limits apply");
     }
-    if (input.platform !== "Any platform") {
-      reasons.push("Supports " + input.platform);
+    if (inferredPlatform !== "Any platform") {
+      reasons.push("Supports " + inferredPlatform);
     }
     if (inferredPreference !== "No preference" && supportsPreference(tool, inferredPreference)) {
       reasons.push("Matches your " + inferredPreference.toLowerCase() + " preference");
