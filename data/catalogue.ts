@@ -572,7 +572,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["design web and mobile interfaces", "prototype product journeys", "collaborate with developers on design handoff"],
     strengths: ["Shared browser-based collaboration", "Design, prototyping, and developer handoff in one ecosystem"],
     limitations: ["Advanced seats and team administration require paid plans", "AI credits and beta features may have separate conditions"],
-    alternatives: ["canva", "penpot"],
+    alternatives: ["canva"],
     sourceUrls: ["https://www.figma.com/", "https://www.figma.com/pricing/"],
     lastVerified: "2026-12-13",
     evidenceNote: "Official pricing page checked; seat type and monthly/annual billing must be retained when comparing prices."
@@ -828,7 +828,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["build a personal knowledge base", "keep notes as local markdown files", "link research and learning notes"],
     strengths: ["Local-first files improve portability", "Core app can be used without a recurring subscription"],
     limitations: ["Collaboration and sync are optional paid services", "Plugin-heavy setups need maintenance"],
-    alternatives: ["notion", "logseq"],
+    alternatives: ["notion"],
     sourceUrls: ["https://obsidian.md/", "https://obsidian.md/pricing"],
     lastVerified: "2026-12-13",
     evidenceNote: "Official pricing page checked; optional add-on prices depend on billing cadence."
@@ -860,7 +860,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["manage tasks with kanban boards", "organize a small team project", "track simple workflows"],
     strengths: ["Easy visual task model", "Low learning curve for basic boards"],
     limitations: ["Complex cross-project reporting may need higher tiers or another tool", "Workspace limits vary by plan"],
-    alternatives: ["notion", "asana", "clickup"],
+    alternatives: ["notion"],
     sourceUrls: ["https://trello.com/", "https://trello.com/pricing"],
     lastVerified: null,
     evidenceNote: "Official product and pricing URLs recorded; current plan quotas need verification."
@@ -892,7 +892,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["organize team conversations", "connect work apps to channels", "coordinate distributed teams"],
     strengths: ["Channel-based collaboration", "Large integration ecosystem"],
     limitations: ["Free plan history and feature limits may matter", "High message volume can create notification overload"],
-    alternatives: ["microsoft-teams", "discord", "google-workspace"],
+    alternatives: ["google-workspace"],
     sourceUrls: ["https://slack.com/", "https://slack.com/pricing"],
     lastVerified: null,
     evidenceNote: "Official product and pricing URLs recorded; plan pricing and retention limits need verification."
@@ -924,7 +924,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["host remote meetings", "conduct online classes", "share screens with teams"],
     strengths: ["Broad meeting and webinar feature set", "Cross-platform apps"],
     limitations: ["Free plan meeting limits apply", "Recording, webinar, and admin needs can require paid tiers"],
-    alternatives: ["google-workspace", "slack", "microsoft-teams"],
+    alternatives: ["google-workspace", "slack"],
     sourceUrls: ["https://www.zoom.com/", "https://www.zoom.com/en/products/virtual-meetings/pricing/"],
     lastVerified: null,
     evidenceNote: "Official product and plan URLs recorded; current regional plan limits need verification."
@@ -1084,7 +1084,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["build a self-hosted content website", "publish a blog", "extend a website with plugins"],
     strengths: ["Large plugin and theme ecosystem", "Ownership and hosting choice"],
     limitations: ["Site owner handles hosting, updates, backups, and security", "Plugin quality and compatibility vary"],
-    alternatives: ["wix", "shopify", "webflow"],
+    alternatives: ["shopify"],
     sourceUrls: ["https://wordpress.org/", "https://wordpress.org/download/"],
     lastVerified: null,
     evidenceNote: "Product is the open-source WordPress.org software, not the separately hosted WordPress.com service."
@@ -1244,7 +1244,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["build a mobile app backend", "add authentication and push notifications", "prototype apps using managed backend services"],
     strengths: ["Integrated mobile and web developer services", "No-cost Spark plan for eligible products and quotas"],
     limitations: ["Blaze can incur usage charges", "Vendor-specific services can increase migration effort"],
-    alternatives: ["supabase", "appwrite"],
+    alternatives: ["supabase"],
     sourceUrls: ["https://firebase.google.com/", "https://firebase.google.com/pricing", "https://firebase.google.com/docs/projects/billing/firebase-pricing-plans"],
     lastVerified: "2026-12-13",
     evidenceNote: "Official plan docs checked; the free Spark plan and metered Blaze plan are distinct."
@@ -1276,7 +1276,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["store structured application data", "run relational SQL queries", "build transactional backends"],
     strengths: ["Mature open-source relational database", "Strong SQL and extension ecosystem"],
     limitations: ["Operators manage backups, upgrades, monitoring, and security when self-hosted", "Schema and query design need database knowledge"],
-    alternatives: ["mysql", "supabase", "firebase"],
+    alternatives: ["supabase", "firebase"],
     sourceUrls: ["https://www.postgresql.org/", "https://www.postgresql.org/download/"],
     lastVerified: null,
     evidenceNote: "Official project and download pages linked; managed-hosting costs are provider-specific."
@@ -1308,7 +1308,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["learn programming", "edit source code", "work across multiple programming languages"],
     strengths: ["Large extension ecosystem", "Useful across many languages and frameworks"],
     limitations: ["Some workflows require setup and extensions", "Official Microsoft build is not the same licensing package as Code - OSS"],
-    alternatives: ["cursor", "vscode-oss", "zed"],
+    alternatives: ["cursor"],
     sourceUrls: ["https://code.visualstudio.com/", "https://code.visualstudio.com/license"],
     lastVerified: null,
     evidenceNote: "Licence distinction recorded to avoid incorrectly labelling Microsoft's binary distribution as fully open source."
@@ -1372,7 +1372,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["host a Git repository", "collaborate using pull requests", "publish an open-source project"],
     strengths: ["Large developer ecosystem", "Integrates code, review, issues, and automation"],
     limitations: ["Some security and administration features require paid plans", "Hosted platform dependency may matter for regulated or offline environments"],
-    alternatives: ["gitlab", "codeberg", "bitbucket"],
+    alternatives: [],
     sourceUrls: ["https://github.com/", "https://github.com/pricing"],
     lastVerified: null,
     evidenceNote: "Official product and pricing URLs recorded; plan-specific Actions and storage quotas need verification."
@@ -1404,7 +1404,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["test a REST API", "debug request and response behaviour", "share API collections with a team"],
     strengths: ["Common API testing workflows in one tool", "Collaboration and documentation features"],
     limitations: ["Advanced team and monitoring capabilities are tiered or usage-priced", "Cloud collaboration may not fit all data policies"],
-    alternatives: ["insomnia", "bruno", "curl"],
+    alternatives: [],
     sourceUrls: ["https://www.postman.com/", "https://www.postman.com/pricing/"],
     lastVerified: "2026-12-13",
     evidenceNote: "Official pricing page checked; exact seat rates vary by plan and billing and are not flattened into a single price."
@@ -1436,7 +1436,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["package an application into containers", "reproduce development environments", "run multi-service projects locally"],
     strengths: ["Widely used container workflow", "Portable application packaging"],
     limitations: ["Desktop subscription terms apply to some organisational use cases", "Containers do not remove the need to understand networking, storage, and security"],
-    alternatives: ["podman", "containerd"],
+    alternatives: [],
     sourceUrls: ["https://www.docker.com/", "https://www.docker.com/pricing/", "https://docs.docker.com/subscription-billing/plans/"],
     lastVerified: "2026-12-13",
     evidenceNote: "Official pricing page checked; monthly and annual prices differ and organisational eligibility rules matter."
@@ -1468,7 +1468,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["create internal dashboards", "query business databases", "share operational metrics"],
     strengths: ["Open-source self-hosted option", "Accessible visual query and dashboard workflows"],
     limitations: ["Advanced governance and embedding may require paid editions", "Self-hosting requires database and application operations"],
-    alternatives: ["power-bi", "superset", "looker-studio"],
+    alternatives: ["power-bi"],
     sourceUrls: ["https://www.metabase.com/", "https://www.metabase.com/pricing/"],
     lastVerified: null,
     evidenceNote: "Official product and pricing URLs recorded; edition and licensing details should be rechecked before production."
@@ -1500,7 +1500,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["build interactive business dashboards", "combine data from multiple sources", "publish reports for an organization"],
     strengths: ["Strong Microsoft and Excel ecosystem integration", "Comprehensive modelling and reporting tools"],
     limitations: ["Data modelling has a learning curve", "Report sharing/licensing is not equivalent to using Desktop for free"],
-    alternatives: ["metabase", "looker-studio", "tableau"],
+    alternatives: ["metabase"],
     sourceUrls: ["https://www.microsoft.com/power-platform/products/power-bi", "https://www.microsoft.com/power-platform/products/power-bi/pricing"],
     lastVerified: null,
     evidenceNote: "Product and pricing pages recorded; licensing and regional price should be checked before cost comparison."
@@ -1532,7 +1532,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["store and autofill passwords", "generate unique passwords", "share credentials with a team securely"],
     strengths: ["Open-source client ecosystem", "Broad browser and device support"],
     limitations: ["Self-hosting adds operational responsibility", "Vault security still depends on strong account practices and recovery setup"],
-    alternatives: ["1password", "proton-pass", "keepass"],
+    alternatives: [],
     sourceUrls: ["https://bitwarden.com/", "https://bitwarden.com/pricing/", "https://bitwarden.com/help/"],
     lastVerified: null,
     evidenceNote: "Official product, pricing, and help pages linked; current plan and self-hosting support matrix should be checked."
@@ -1564,7 +1564,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["launch a hosted online store", "manage products and orders", "sell across connected commerce channels"],
     strengths: ["Commerce-focused product ecosystem", "Managed hosting and operational tooling"],
     limitations: ["Recurring subscription and transaction/payment costs", "Customisation and app ecosystem may increase total cost"],
-    alternatives: ["woocommerce", "wordpress", "wix"],
+    alternatives: ["wordpress"],
     sourceUrls: ["https://www.shopify.com/", "https://www.shopify.com/pricing"],
     lastVerified: null,
     evidenceNote: "Official product and pricing URLs recorded; trial terms and regional payment fees need verification."
@@ -1596,7 +1596,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["track leads and deals", "organize customer records", "manage a small business sales pipeline"],
     strengths: ["Broad business application ecosystem", "India-based vendor with local-market focus"],
     limitations: ["CRM setup and customization take time", "Advanced automation and integrations may require higher tiers"],
-    alternatives: ["hubspot-crm", "salesforce"],
+    alternatives: [],
     sourceUrls: ["https://www.zoho.com/crm/", "https://www.zoho.com/crm/zohocrm-pricing.html"],
     lastVerified: null,
     evidenceNote: "Official Zoho product and pricing URLs recorded; plan entitlements and INR rates need current India-region verification."
@@ -1628,7 +1628,7 @@ export const catalogue: CatalogueTool[] = [
     bestFor: ["create business invoices", "track expenses and cash flow", "manage small business accounting"],
     strengths: ["India-oriented tax and accounting workflows", "Part of a broader Zoho business suite"],
     limitations: ["Free-plan eligibility and limits may be conditional", "Accounting setup should be reviewed by a qualified professional"],
-    alternatives: ["tallyprime", "quickbooks", "vyapar"],
+    alternatives: [],
     sourceUrls: ["https://www.zoho.com/books/", "https://www.zoho.com/in/books/pricing/"],
     lastVerified: null,
     evidenceNote: "India pricing URL recorded; free-plan eligibility and current GST workflows require verification before making a recommendation."
