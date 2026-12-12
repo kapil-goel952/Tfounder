@@ -171,23 +171,24 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
           : /beginner|easy to use|simple to use/.test(normalizedTask)
             ? "Easy to use"
             : "No preference";
-  const explicitlyRequiresOpenSource = /open source|open-source/.test(normalizedTask);
+  const explicitlyRequiresOpenSource =
+    input.preference === "Open source" || /open source|open-source/.test(normalizedTask);
   const inferredPlatform: Platform =
     input.platform !== "Any platform"
       ? input.platform
-      : /\\bwindows\\b/.test(normalizedTask)
+      : /\bwindows\b/.test(normalizedTask)
         ? "Windows"
-        : /\\blinux\\b/.test(normalizedTask)
+        : /\blinux\b/.test(normalizedTask)
           ? "Linux"
           : /\\bmac ?os\\b/.test(normalizedTask)
             ? "macOS"
-            : /\\bandroid\\b/.test(normalizedTask)
+            : /\bandroid\b/.test(normalizedTask)
               ? "Android"
               : /\\bios\\b/.test(normalizedTask)
                 ? "iOS"
                 : /self[ -]?hosted|on[- ]premises/.test(normalizedTask)
                   ? "Self-hosted"
-                  : /\\bapi\\b/.test(normalizedTask)
+                  : /\bapi\b/.test(normalizedTask)
                     ? "API"
                     : "Any platform";
   const results: Recommendation[] = [];
