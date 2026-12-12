@@ -21,7 +21,7 @@ export type SearchRequirements = {
   preference: Preference;
 };
 
-type Tool = {
+export type CatalogueTool = {
   id: string;
   name: string;
   category: string;
@@ -36,12 +36,12 @@ type Tool = {
   limitations: string[];
 };
 
-export type Recommendation = Tool & {
+export type Recommendation = CatalogueTool & {
   score: number;
   reasons: string[];
 };
 
-const catalogue: Tool[] = [
+const catalogue: CatalogueTool[] = [
   {
     id: "github-pages",
     name: "GitHub Pages",
@@ -219,13 +219,13 @@ function expandTerms(task: string): Set<string> {
   return terms;
 }
 
-function isAllowedByBudget(tool: Tool, budget: Budget): boolean {
+function isAllowedByBudget(tool: CatalogueTool, budget: Budget): boolean {
   if (budget === "Free only") return tool.pricing === "Free";
   if (budget === "Free or freemium") return tool.pricing !== "Paid";
   return true;
 }
 
-function preferenceBonus(tool: Tool, preference: Preference): number {
+function preferenceBonus(tool: CatalogueTool, preference: Preference): number {
   if (preference === "Open source") return tool.openSource ? 15 : -100;
   if (preference === "Easy to use") {
     return ["canva", "pdf24", "vercel"].includes(tool.id) ? 8 : 0;
@@ -288,3 +288,19 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
 }
 
 export const catalogueSize = catalogue.length;
+
+
+// Catalogue browsing helpers. These read the same curated data used by recommendations.
+export function getCatalogueCategories(): string[] {
+  return [...new Set(catalogue.map((tool) => tool.category))].sort((a, b) =>
+    a.localeCompare(b),
+  );
+}
+
+export function getToolsByCategory(category: string): CatalogueTool[] {
+  return catalogue.filter((tool) => tool.category === category);
+}
+
+export function getAllCatalogueTools(): CatalogueTool[] {
+  return [...catalogue];
+}
