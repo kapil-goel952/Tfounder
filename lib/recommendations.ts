@@ -103,15 +103,16 @@ function findIntentMatches(task: string): string[] {
 
 function isAllowedByBudget(tool: CatalogueTool, budget: Budget): boolean {
   if (budget === "Free only") {
-    return tool.pricing === "Free" || tool.pricing === "Open source";
+    return (
+      tool.pricing === "Free" ||
+      ((tool.pricing === "Freemium" || tool.pricing === "Mixed") && tool.hasFreePlan)
+    );
   }
 
   if (budget === "Free or freemium") {
     return (
       tool.pricing === "Free" ||
-      tool.pricing === "Freemium" ||
-      tool.pricing === "Open source" ||
-      tool.hasFreePlan
+      ((tool.pricing === "Freemium" || tool.pricing === "Mixed") && tool.hasFreePlan)
     );
   }
 
@@ -230,9 +231,9 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
       reasons.push("Relevant capabilities or terms: " + matchedTerms.slice(0, 4).join(", "));
     }
     if (inferredBudget === "Free only" || inferredBudget === "Free or freemium") {
-      reasons.push(tool.openSource
-        ? "No licence fee; self-hosting or operating costs may still apply"
-        : "Has a free access option; limits apply");
+      reasons.push(tool.pricing === "Free"
+        ? "Listed as free for the described basic use"
+        : "Offers a no-cost tier; check quotas and upgrade conditions");
     }
     if (inferredPlatform !== "Any platform") {
       reasons.push("Supports " + inferredPlatform);
