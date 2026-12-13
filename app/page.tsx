@@ -7,6 +7,7 @@ import {
   getCatalogueCategories,
   getRecommendations,
   getToolsByCategory,
+  getCatalogueToolById,
   type Budget,
   type CatalogueTool,
   type Platform,
@@ -64,7 +65,7 @@ export default function Home() {
             </div>
           </div>
           <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700">
-            Recommendation Engine · v1
+            Catalogue & Recommender · v2
           </span>
         </div>
       </header>
@@ -97,7 +98,7 @@ export default function Home() {
                 Explore the catalogue directly. No prompt or AI analysis required.
               </p>
             </div>
-            <span className="text-xs text-slate-400">{catalogueSize} curated tools</span>
+            <span className="text-xs text-slate-400">{catalogueSize} catalogue entries</span>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -115,7 +116,7 @@ export default function Home() {
                 *
               </span>
               <span className="mt-3 block text-sm font-semibold text-slate-900">All tools</span>
-              <span className="mt-1 block text-xs text-slate-500">{catalogueSize} solutions</span>
+              <span className="mt-1 block text-xs text-slate-500">{catalogueSize} entries</span>
             </button>
             {categories.map((category) => {
               const count = getToolsByCategory(category).length;
@@ -162,6 +163,7 @@ export default function Home() {
                   <article key={tool.id} className="rounded-xl border border-slate-200 bg-white p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h5 className="font-semibold text-slate-900">{tool.name}</h5>
+                    <p className="mt-1 text-xs text-slate-500">{tool.vendor} · {tool.productType}</p>
                       {tool.openSource && (
                         <span className="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-medium text-emerald-700">
                           Open source
@@ -169,20 +171,25 @@ export default function Home() {
                       )}
                     </div>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{tool.description}</p>
+                    <p className="mt-2 text-xs leading-5 text-slate-500">{tool.subcategory}</p>
+                    <p className="mt-3 text-xs leading-5 text-slate-600">{tool.pricingDetails}</p>
                     <div className="mt-3 flex flex-wrap gap-2 text-xs text-slate-500">
                       <span className="rounded-full bg-slate-100 px-2.5 py-1">{tool.pricing}</span>
                       <span className="rounded-full bg-slate-100 px-2.5 py-1">
                         {tool.platforms.join(" · ")}
                       </span>
                     </div>
-                    <a
-                      href={tool.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-4 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-800"
-                    >
-                      Visit official website ↗
-                    </a>
+                    <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+                      <a href={tool.url} target="_blank" rel="noreferrer" className="text-blue-600 hover:text-blue-800">
+                        Official website ↗
+                      </a>
+                      <a href={tool.pricingUrl} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-slate-700">
+                        Pricing details ↗
+                      </a>
+                    </div>
+                    <p className="mt-2 text-[11px] text-slate-400">
+                      {tool.lastVerified ? `Sources checked: ${tool.lastVerified}` : "Some details still need verification"}
+                    </p>
                   </article>
                 ))}
               </div>
@@ -245,6 +252,9 @@ export default function Home() {
                 <option>macOS</option>
                 <option>Android</option>
                 <option>iOS</option>
+                <option>API</option>
+                <option>Cloud</option>
+                <option>Self-hosted</option>
               </select>
             </div>
             <div>
@@ -333,6 +343,7 @@ export default function Home() {
                           )}
                         </div>
                         <h4 className="text-lg font-bold">{tool.name}</h4>
+                        <p className="mt-1 text-xs text-slate-500">{tool.vendor} · {tool.productType} · {tool.subcategory}</p>
                       </div>
                       <div className="min-w-20 rounded-xl bg-blue-50 px-3 py-2 text-center">
                         <p className="text-lg font-bold text-blue-700">{tool.score}</p>
@@ -382,15 +393,59 @@ export default function Home() {
                           {tool.platforms.join(" · ")}
                         </span>
                       </div>
-                      <a
-                        href={tool.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-sm font-semibold text-blue-600 hover:text-blue-800"
-                      >
-                        Visit official website ↗
-                      </a>
+                      <div className="flex flex-wrap gap-4 text-sm font-semibold">
+                        <a
+                          href={tool.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-blue-600 hover:text-blue-800"
+                        >
+                          Official website ↗
+                        </a>
+                        <a
+                          href={tool.pricingUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-slate-500 hover:text-slate-700"
+                        >
+                          Pricing ↗
+                        </a>
+                      </div>
                     </div>
+                    <p className="mt-3 text-xs leading-5 text-slate-500">{tool.pricingDetails}</p>
+                    <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-slate-500">
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">Skill level: {tool.expertise}</span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">Deployment: {tool.deployment.join(" · ")}</span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">Inputs: {tool.inputs.slice(0, 4).join(", ")}</span>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-1">Outputs: {tool.outputs.slice(0, 4).join(", ")}</span>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {tool.capabilities.slice(0, 5).map((capability) => (
+                        <span key={capability} className="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] text-blue-700">
+                          {capability.replace(/-/g, " ")}
+                        </span>
+                      ))}
+                    </div>
+                    {tool.alternatives.length > 0 && (
+                      <div className="mt-4 text-xs text-slate-500">
+                        <span className="font-semibold text-slate-600">Compare with: </span>
+                        {tool.alternatives.map((alternativeId, index) => {
+                          const alternative = getCatalogueToolById(alternativeId);
+                          if (!alternative) return null;
+                          return (
+                            <span key={alternativeId}>
+                              {index > 0 ? " · " : ""}
+                              <a href={alternative.url} target="_blank" rel="noreferrer" className="font-medium text-blue-600 hover:text-blue-800">
+                                {alternative.name}
+                              </a>
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                    <p className="mt-3 text-[11px] leading-5 text-slate-400">
+                      {tool.lastVerified ? `Sources checked: ${tool.lastVerified}. ${tool.evidenceNote}` : tool.evidenceNote}
+                    </p>
                   </article>
                 ))}
               </div>
@@ -406,10 +461,9 @@ export default function Home() {
             )}
 
             <p className="mt-4 text-xs leading-5 text-slate-400">
-              Prototype note: these results come from a small local demo catalogue
-              and a keyword-based matching algorithm. Match scores are relevance
-              estimates, not quality ratings. Pricing and feature details are not
-              live-verified.
+              Catalogue note: recommendations are generated from structured intents and capability tags,
+              not an AI model. Fit scores are rule-based relevance estimates, not product-quality ratings.
+              Pricing and limits can change; open the linked official pages before choosing.
             </p>
           </section>
         )}
