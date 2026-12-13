@@ -51,7 +51,7 @@ const synonyms: Record<string, string[]> = {
   container: ["docker", "kubernetes", "image", "deployment"],
   api: ["endpoint", "rest", "http", "integration", "sdk"],
   background: ["remove background", "transparent background", "cutout"],
-  transcription: ["speech to text", "audio", "captions", "subtitles"],
+
 };
 
 const intentRules: Array<{ intent: string; phrases: string[] }> = [
@@ -267,7 +267,21 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
     results.push({ ...tool, score, reasons });
   }
 
-  return results.sort((a, b) => b.score - a.score).slice(0, 8);
+  return results
+    .sort((a, b) => {
+      const aIntentFit = requestedIntents.filter((intent) => a.intents.includes(intent)).length;
+      const bIntentFit = requestedIntents.filter((intent) => b.intents.includes(intent)).length;
+      const aPhraseFit = a.bestFor.filter((phrase) => normalizedTask.includes(normalize(phrase))).length;
+      const bPhraseFit = b.bestFor.filter((phrase) => normalizedTask.includes(normalize(phrase))).length;
+
+      return (
+        b.score - a.score ||
+        bIntentFit - aIntentFit ||
+        bPhraseFit - aPhraseFit ||
+        a.name.localeCompare(b.name)
+      );
+    })
+    .slice(0, 8);
 }
 
 export const catalogueSize = catalogue.length;
