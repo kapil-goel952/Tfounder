@@ -29,9 +29,8 @@ for (const [index, tool] of catalogue.entries()) {
   if (!validPricing.has(tool.pricing)) errors.push(`${label}: invalid pricing profile "${tool.pricing}"`);
   if (typeof tool.hasFreePlan !== "boolean") errors.push(`${label}: hasFreePlan must be boolean`);
   if (typeof tool.openSource !== "boolean") errors.push(`${label}: openSource must be boolean`);
-  if (tool.openSource && tool.pricing !== "Open source" && tool.pricing !== "Mixed") {
-    errors.push(`${label}: openSource=true conflicts with pricing profile "${tool.pricing}"`);
-  }
+  // Licensing and commercial pricing are independent dimensions: an open-source
+  // project can still offer a paid hosted/freemium service.
 
   for (const field of ["url", "pricingUrl", ...((tool.sourceUrls ?? []).map((_, i) => `sourceUrls.${i}`))]) {
     const value = field.startsWith("sourceUrls.") ? tool.sourceUrls[Number(field.split(".")[1])] : tool[field];
