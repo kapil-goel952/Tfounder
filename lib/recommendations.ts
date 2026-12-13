@@ -45,7 +45,6 @@ const synonyms: Record<string, string[]> = {
   audio: ["sound", "speech", "voice", "transcription"],
   transcription: ["speech to text", "audio", "captions", "subtitles"],
   translation: ["translate", "localization", "languages"],
-  spreadsheet: ["excel", "sheets", "csv", "workbook", "formulas"],
   agent: ["automation", "assistant", "workflow", "autonomous"],
   llm: ["large language model", "language model", "generative ai", "model api"],
   container: ["docker", "kubernetes", "image", "deployment"],
