@@ -54,8 +54,12 @@ for (const [index, tool] of catalogue.entries()) {
     }
   }
 
-  if (tool.lastVerified !== null && !/^\d{4}-\d{2}-\d{2}$/.test(tool.lastVerified)) {
-    errors.push(`${label}: lastVerified must be an ISO date or null`);
+  if (tool.lastVerified !== null) {
+    const isDateShape = typeof tool.lastVerified === "string" && /^\d{4}-\d{2}-\d{2}$/.test(tool.lastVerified);
+    const parsedDate = isDateShape ? new Date(`${tool.lastVerified}T00:00:00Z`) : null;
+    if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== tool.lastVerified) {
+      errors.push(`${label}: lastVerified must be a real ISO calendar date or null`);
+    }
   }
   for (const alternative of tool.alternatives ?? []) {
     if (alternative === tool.id) errors.push(`${label}: cannot list itself as an alternative`);
