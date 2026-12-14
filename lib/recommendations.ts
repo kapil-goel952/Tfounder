@@ -49,7 +49,12 @@ const synonyms: Record<string, string[]> = {
   llm: ["large language model", "language model", "generative ai", "model api"],
   container: ["docker", "kubernetes", "image", "deployment"],
   api: ["endpoint", "rest", "http", "integration", "sdk"],
-  background: ["remove background", "transparent background", "cutout"],
+  background: ["remove background", "transparent background", "cutout", "background remover"],
+  app: ["application", "software", "mobile app", "web app"],
+  spreadsheet: ["excel", "sheets", "csv", "workbook", "formulas", "spreadsheet"],
+  database: ["sql", "postgres", "data storage", "records", "database management"],
+  security: ["privacy", "secure", "authentication", "encryption", "protection"],
+  deploy: ["deployment", "hosting", "publish", "release", "go live"],
 
 };
 
