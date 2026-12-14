@@ -76,3 +76,10 @@ Popularity and adoption are deliberately not used as ranking boosts. No adoption
 This catalogue is useful for wiring the discovery experience and testing task-to-tool matching, but it is not yet a complete market database. Several entries have official URLs recorded while exact current prices, quotas, privacy controls, export behaviour, security certifications, and India availability remain marked for follow-up. Do not advertise this release as a comprehensive or fully verified 60–100-product research database.
 
 Before public launch, create normalized plan/evidence records, verify every product's licensing and pricing from source pages, test every capability tag against real product documentation, and add representative user-prompt evaluation tests.
+## Catalogue summary metrics
+
+The UI's catalogue summary distinguishes **open-source licensing** from **free hosted access**. The open-source count reflects the licence status of the software; the free-access count includes only records marked Free or records with an explicitly declared no-cost hosted plan. An open-source licence alone does not imply that a hosted service, compute, storage, or support is free.
+
+## Matching evaluation checklist
+
+When changing intent phrases, synonyms, filters, or scoring, manually test at least one plain-language request and one alternate phrasing for each affected intent. Include constrained prompts (free-only, open-source, platform-specific), ambiguous prompts, and requests that should return no strong match. Check that a result's explanation corresponds to the fields that actually contributed to its score. Do not tune the matcher against a single example prompt.
