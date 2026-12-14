@@ -310,7 +310,8 @@ export function getCatalogueSummary() {
     total: catalogue.length,
     categories: getCatalogueCategories().length,
     openSource: catalogue.filter((tool) => tool.openSource).length,
-    withFreeAccess: catalogue.filter((tool) => tool.hasFreePlan || tool.pricing === "Free" || tool.pricing === "Open source").length,
+    withFreeAccess: catalogue.filter((tool) => tool.pricing === "Free" || tool.hasFreePlan).length,
+    verifiedEntries: catalogue.filter((tool) => tool.lastVerified !== null).length,
     verifiedPricing: catalogue.filter((tool) => tool.pricingDetails && tool.lastVerified !== null).length,
     researchDate: "2026-12-13",
   };
