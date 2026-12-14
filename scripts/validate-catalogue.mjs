@@ -18,6 +18,18 @@ for (const [index, tool] of catalogue.entries()) {
     if (!(field in tool)) errors.push(`${label}: missing field "${field}"`);
   }
 
+  for (const field of ["name", "vendor", "productType", "category", "subcategory", "description", "pricingDetails", "evidenceNote"]) {
+    if (typeof tool[field] !== "string" || !tool[field].trim()) {
+      errors.push(`${label}: "${field}" must be a non-empty string`);
+    }
+  }
+
+  for (const field of ["platforms", "deployment", "intents", "capabilities", "inputs", "outputs", "audiences", "tags", "bestFor", "strengths", "limitations", "alternatives", "sourceUrls"]) {
+    if (!Array.isArray(tool[field]) || tool[field].some((value) => typeof value !== "string" || !value.trim())) {
+      errors.push(`${label}: "${field}" must be an array of non-empty strings`);
+    }
+  }
+
   if (!tool.id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.id)) {
     errors.push(`${label}: id must be a non-empty kebab-case string`);
   } else if (ids.has(tool.id)) {
