@@ -7,5 +7,5 @@ export function containsSearchPhrase(value: string, phrase: string): boolean {
   const normalizedValue = normalizeSearchText(value);
   const normalizedPhrase = normalizeSearchText(phrase);
   if (!normalizedValue || !normalizedPhrase) return false;
-  return \` \${normalizedValue} \`.includes(\` \${normalizedPhrase} \`);
+  return (" " + normalizedValue + " ").includes(" " + normalizedPhrase + " ");
 }
