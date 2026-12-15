@@ -1,4 +1,5 @@
 import { catalogue } from "@/data/catalogue";
+import { containsSearchPhrase, normalizeSearchText } from "@/lib/search-utils";
 import type {
   Budget,
   CatalogueTool,
@@ -125,7 +126,7 @@ function expandTerms(task: string): Set<string> {
 function findIntentMatches(task: string): string[] {
   const normalizedTask = normalize(task);
   return intentRules
-    .filter((rule) => rule.phrases.some((phrase) => normalizedTask.includes(phrase)))
+    .filter((rule) => rule.phrases.some((phrase) => containsSearchPhrase(normalizedTask, phrase)))
     .map((rule) => rule.intent);
 }
 
@@ -240,7 +241,7 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
     const matchedTerms = [...terms].filter((term) => searchableWords.has(term));
     const matchedIntents = requestedIntents.filter((intent) => tool.intents.includes(intent));
     const exactPhraseMatches = tool.bestFor.filter((phrase) =>
-      normalize(input.task).includes(normalize(phrase)),
+      containsSearchPhrase(input.task, phrase),
     );
 
     const termScore = Math.min(42, matchedTerms.length * 6);
