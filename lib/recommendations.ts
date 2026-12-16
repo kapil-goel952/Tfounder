@@ -1,4 +1,5 @@
 import { catalogue } from "@/data/catalogue";
+import { containsSearchPhrase, normalizeSearchText } from "@/lib/search-utils";
 import type {
   Budget,
   CatalogueTool,
@@ -31,13 +32,12 @@ const synonyms: Record<string, string[]> = {
   image: ["photo", "picture", "graphic", "visual", "artwork"],
   video: ["movie", "clip", "editing", "footage"],
   presentation: ["slides", "pitch deck", "powerpoint"],
-  spreadsheet: ["excel", "sheets", "csv", "tabular data"],
+  spreadsheet: ["excel", "sheets", "csv", "tabular data", "workbook", "formulas"],
   document: ["pdf", "word", "docx", "report", "notes"],
   pdf: ["document", "merge", "split", "compress", "convert"],
   research: ["search", "sources", "citations", "papers", "evidence"],
   automate: ["automation", "workflow", "integration", "trigger"],
   workflow: ["automation", "process", "integration"],
-  database: ["sql", "postgres", "data storage", "records"],
   password: ["credentials", "login", "vault", "security"],
   meeting: ["video call", "conference", "webinar", "transcript"],
   notes: ["knowledge base", "wiki", "markdown", "notebook"],
@@ -49,7 +49,11 @@ const synonyms: Record<string, string[]> = {
   llm: ["large language model", "language model", "generative ai", "model api"],
   container: ["docker", "kubernetes", "image", "deployment"],
   api: ["endpoint", "rest", "http", "integration", "sdk"],
-  background: ["remove background", "transparent background", "cutout"],
+  background: ["remove background", "transparent background", "cutout", "background remover"],
+  app: ["application", "software", "mobile app", "web app"],
+  database: ["sql", "postgres", "data storage", "records", "database management"],
+  security: ["privacy", "secure", "authentication", "encryption", "protection"],
+  deploy: ["deployment", "hosting", "publish", "release", "go live"],
 
 };
 
@@ -60,6 +64,8 @@ const intentRules: Array<{ intent: string; phrases: string[] }> = [
   { intent: "research-a-topic", phrases: ["research a topic", "find information", "research online", "find sources", "compare tools", "current information"] },
   { intent: "work-with-pdf-files", phrases: ["pdf", "pdf files", "edit pdf", "merge pdf", "compress pdf", "convert pdf"] },
   { intent: "edit-images", phrases: ["edit an image", "edit a photo", "image editing", "retouch photos", "remove image background", "remove background"] },
+  { intent: "remove-image-backgrounds", phrases: ["remove the background", "background remover", "make background transparent", "cut out an object"] },
+  { intent: "edit-photos", phrases: ["edit photos", "photo editor", "retouch a photo", "enhance a photo"] },
   { intent: "create-concept-art", phrases: ["create concept art", "digital painting", "draw digital art", "make an illustration"] },
   { intent: "generate-images-via-api", phrases: ["image generation api", "generate images through an api", "text to image api"] },
   { intent: "generate-text-via-api", phrases: ["text generation api", "llm api", "generate text through an api", "chat completions api"] },
@@ -84,7 +90,9 @@ const intentRules: Array<{ intent: string; phrases: string[] }> = [
   { intent: "automate-workflows", phrases: ["automate workflow", "automate tasks", "connect apps", "no code automation"] },
   { intent: "host-video-meetings", phrases: ["video meeting", "online meeting", "video conference", "online class"] },
   { intent: "message-a-team", phrases: ["team chat", "team messaging", "chat with team", "work communication"] },
-  { intent: "test-rest-apis", phrases: ["test api", "test rest api", "send http request", "api testing"] },
+  { intent: "test-rest-apis", phrases: ["test api", "test rest api", "send http request", "api testing", "inspect an api response"] },
+  { intent: "debug-http-requests", phrases: ["debug http request", "inspect http headers", "troubleshoot an api request", "debug an endpoint"] },
+  { intent: "query-sql-databases", phrases: ["write sql queries", "query a sql database", "run sql", "explore database records"] },
   { intent: "build-an-app-backend", phrases: ["backend for app", "build a backend", "app backend", "authentication database"] },
   { intent: "store-relational-data", phrases: ["relational database", "sql database", "store structured data", "postgres database"] },
   { intent: "train-machine-learning-models", phrases: ["train ai model", "train machine learning", "build neural network", "deep learning"] },
@@ -118,7 +126,7 @@ function expandTerms(task: string): Set<string> {
 function findIntentMatches(task: string): string[] {
   const normalizedTask = normalize(task);
   return intentRules
-    .filter((rule) => rule.phrases.some((phrase) => normalizedTask.includes(phrase)))
+    .filter((rule) => rule.phrases.some((phrase) => containsSearchPhrase(normalizedTask, phrase)))
     .map((rule) => rule.intent);
 }
 
@@ -233,7 +241,7 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
     const matchedTerms = [...terms].filter((term) => searchableWords.has(term));
     const matchedIntents = requestedIntents.filter((intent) => tool.intents.includes(intent));
     const exactPhraseMatches = tool.bestFor.filter((phrase) =>
-      normalize(input.task).includes(normalize(phrase)),
+      containsSearchPhrase(input.task, phrase),
     );
 
     const termScore = Math.min(42, matchedTerms.length * 6);
@@ -310,7 +318,8 @@ export function getCatalogueSummary() {
     total: catalogue.length,
     categories: getCatalogueCategories().length,
     openSource: catalogue.filter((tool) => tool.openSource).length,
-    withFreeAccess: catalogue.filter((tool) => tool.hasFreePlan || tool.pricing === "Free" || tool.pricing === "Open source").length,
+    withFreeAccess: catalogue.filter((tool) => tool.pricing === "Free" || tool.hasFreePlan).length,
+    verifiedEntries: catalogue.filter((tool) => tool.lastVerified !== null).length,
     verifiedPricing: catalogue.filter((tool) => tool.pricingDetails && tool.lastVerified !== null).length,
     researchDate: "2026-12-13",
   };

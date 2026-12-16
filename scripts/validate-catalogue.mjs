@@ -18,6 +18,18 @@ for (const [index, tool] of catalogue.entries()) {
     if (!(field in tool)) errors.push(`${label}: missing field "${field}"`);
   }
 
+  for (const field of ["name", "vendor", "productType", "category", "subcategory", "description", "pricingDetails", "evidenceNote"]) {
+    if (typeof tool[field] !== "string" || !tool[field].trim()) {
+      errors.push(`${label}: "${field}" must be a non-empty string`);
+    }
+  }
+
+  for (const field of ["platforms", "deployment", "intents", "capabilities", "inputs", "outputs", "audiences", "tags", "bestFor", "strengths", "limitations", "alternatives", "sourceUrls"]) {
+    if (!Array.isArray(tool[field]) || tool[field].some((value) => typeof value !== "string" || !value.trim())) {
+      errors.push(`${label}: "${field}" must be an array of non-empty strings`);
+    }
+  }
+
   if (!tool.id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tool.id)) {
     errors.push(`${label}: id must be a non-empty kebab-case string`);
   } else if (ids.has(tool.id)) {
@@ -42,8 +54,12 @@ for (const [index, tool] of catalogue.entries()) {
     }
   }
 
-  if (tool.lastVerified !== null && !/^\d{4}-\d{2}-\d{2}$/.test(tool.lastVerified)) {
-    errors.push(`${label}: lastVerified must be an ISO date or null`);
+  if (tool.lastVerified !== null) {
+    const isDateShape = typeof tool.lastVerified === "string" && /^\d{4}-\d{2}-\d{2}$/.test(tool.lastVerified);
+    const parsedDate = isDateShape ? new Date(`${tool.lastVerified}T00:00:00Z`) : null;
+    if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== tool.lastVerified) {
+      errors.push(`${label}: lastVerified must be a real ISO calendar date or null`);
+    }
   }
   for (const alternative of tool.alternatives ?? []) {
     if (alternative === tool.id) errors.push(`${label}: cannot list itself as an alternative`);
