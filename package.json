@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "catalogue:check": "node --experimental-strip-types scripts/validate-catalogue.mjs",
-    "search:test": "node --experimental-strip-types scripts/test-search-utils.mjs"
+    "search:test": "node --experimental-strip-types scripts/test-search-utils.mjs",
+    "ai:requirements:test": "node --experimental-strip-types scripts/test-ai-requirements.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
