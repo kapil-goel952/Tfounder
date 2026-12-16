@@ -46,11 +46,10 @@ export default function Home() {
     setResults(getRecommendations({ task: task.trim(), budget, platform, preference }));
   }
 
-  function useExample(example: string) {
-    setTask(example);
-    setResults(null);
-  }
-
+function handleExample(example: string) {
+  setTask(example);
+  setResults(null);
+}
   return (
     <main className="min-h-screen bg-[#f8fafc] text-slate-900">
       <header className="border-b border-slate-200 bg-white">
@@ -297,7 +296,7 @@ export default function Home() {
               <button
                 key={example}
                 type="button"
-                onClick={() => useExample(example)}
+        onClick={() => handleExample(example)}
                 className="rounded-full border border-slate-200 bg-white px-4 py-2 text-left text-xs text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
               >
                 {example}
