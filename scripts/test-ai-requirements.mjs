@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import {
   REQUIREMENTS_SCHEMA_VERSION,
-  validateUserRequirements,
-} from "../lib/ai-requirements.ts";
+  validateRequirementExtraction,
+} from "../lib/ai/requirements.ts";
 
 const validRequirements = {
   schemaVersion: REQUIREMENTS_SCHEMA_VERSION,
@@ -21,25 +21,41 @@ const validRequirements = {
     requiredCapabilities: ["website-builder"],
     preferredCapabilities: ["custom-domain"],
     excludedCapabilities: [],
-    priorities: ["ease-of-use"],
+    priorities: ["ease_of_use"],
   },
   clarification: { needed: false, questions: [] },
   assumptions: [],
 };
 
-assert.deepEqual(validateUserRequirements(validRequirements), []);
-assert.ok(validateUserRequirements(null).length > 0);
-assert.ok(validateUserRequirements({ ...validRequirements, schemaVersion: "2.0" }).includes('schemaVersion must be "1.0".'));
-assert.ok(validateUserRequirements({
+assert.equal(validateRequirementExtraction(validRequirements).valid, true);
+assert.equal(validateRequirementExtraction(null).valid, false);
+assert.equal(validateRequirementExtraction({
+  ...validRequirements,
+  schemaVersion: "2.0",
+}).valid, false);
+assert.equal(validateRequirementExtraction({
   ...validRequirements,
   constraints: {
     ...validRequirements.constraints,
-    platforms: { include: ["quantum-device"], exclude: [], strict: true, evidence: "only this" },
+    platforms: {
+      include: ["windows"],
+      exclude: ["windows"],
+      strict: true,
+      evidence: "Windows only",
+    },
   },
-}).some((error) => error.includes("constraints.platforms")));
-assert.ok(validateUserRequirements({
+}).valid, false);
+assert.equal(validateRequirementExtraction({
+  ...validRequirements,
+  preferences: { ...validRequirements.preferences, priorities: ["popularity"] },
+}).valid, false);
+assert.equal(validateRequirementExtraction({
   ...validRequirements,
   status: "needs_clarification",
-}).some((error) => error.includes("clarification.needed")));
+}).valid, false);
+assert.equal(validateRequirementExtraction({
+  ...validRequirements,
+  unexpectedModelField: "invented tool recommendation",
+}).valid, false);
 
 console.log("AI requirement schema tests passed.");
