@@ -122,7 +122,11 @@ function validateSetRequirement<T extends string>(
     return false;
   }
 
-  const overlap = value.include.filter((item) => value.exclude.includes(item));
+  // The arrays were validated above; capture their narrowed element types
+  // before entering the callback, where TypeScript does not retain property narrowing.
+  const includedValues = value.include as T[];
+  const excludedValues = value.exclude as T[];
+  const overlap = includedValues.filter((item) => excludedValues.includes(item));
   if (overlap.length > 0) {
     errors.push(`${path} cannot include and exclude the same values: ${overlap.join(", ")}.`);
     return false;
