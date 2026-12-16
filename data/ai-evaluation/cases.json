@@ -1,0 +1,1510 @@
+{
+  "datasetVersion": "1.0",
+  "labelingNotes": "Expected outputs are human-authored reference labels. They are evaluation targets, not claims that a model has been tested or training examples.",
+  "cases": [
+    {
+      "id": "basic-website",
+      "category": "basic_intent",
+      "prompt": "I want to create a personal portfolio website to showcase my projects.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Create a personal portfolio website to showcase projects.",
+        "taskTypes": [
+          "build-a-website"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "web"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "low_code",
+          "expertise": "beginner",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "ease_of_use"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "strict-free",
+      "category": "budget",
+      "prompt": "I need a completely free PDF editor. I cannot pay for a subscription or paid features.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Edit PDF documents without paying.",
+        "taskTypes": [
+          "work-with-pdf-files"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "free_only",
+            "strict": true,
+            "evidence": "completely free; cannot pay for a subscription or paid features"
+          },
+          "platforms": {
+            "include": [
+              "web"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "cost"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "freemium-acceptable",
+      "category": "budget",
+      "prompt": "A free tier is enough to start, and I am okay with paid upgrades if I need more later.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Choose a tool with a usable free tier and optional paid upgrades.",
+        "taskTypes": [
+          "build-a-website"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "free_or_freemium",
+            "strict": true,
+            "evidence": "A free tier is enough"
+          },
+          "platforms": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "cost"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "paid-acceptable",
+      "category": "budget",
+      "prompt": "I need a CRM for a small sales team. Paid software is fine if it saves time.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Manage customer relationships and sales work for a small team.",
+        "taskTypes": [
+          "manage-customer-relationships"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "paid_acceptable",
+            "strict": false,
+            "evidence": "Paid software is fine"
+          },
+          "platforms": {
+            "include": [
+              "web"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "no_code",
+          "expertise": "beginner",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "ease_of_use"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "open-source-required",
+      "category": "licensing",
+      "prompt": "Find an open-source code editor that I can use on Linux.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Find an open-source code editor for Linux.",
+        "taskTypes": [
+          "assist-with-code"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "linux"
+            ],
+            "exclude": [],
+            "strict": true,
+            "evidence": "on Linux"
+          },
+          "openSource": {
+            "value": "required",
+            "strict": true,
+            "evidence": "open-source"
+          },
+          "deployment": {
+            "include": [
+              "desktop_app"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "code_ok",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "cost",
+            "customization"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "multi-platform",
+      "category": "platform",
+      "prompt": "I want a password manager that works on both Windows and Android.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Manage passwords across Windows and Android devices.",
+        "taskTypes": [
+          "manage-passwords"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "windows",
+              "android"
+            ],
+            "exclude": [],
+            "strict": true,
+            "evidence": "both Windows and Android"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [
+              "desktop_app",
+              "mobile_app"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "ease_of_use",
+            "privacy"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "platform-exclusion",
+      "category": "platform",
+      "prompt": "I need a browser-based PDF tool. Do not recommend anything that requires an iPhone or iPad app.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Work with PDF files in a browser and exclude iOS-only apps.",
+        "taskTypes": [
+          "work-with-pdf-files"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "web"
+            ],
+            "exclude": [
+              "ios"
+            ],
+            "strict": true,
+            "evidence": "browser-based; exclude iPhone or iPad app"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [
+              "hosted"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": []
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "self-hosted-database",
+      "category": "deployment",
+      "prompt": "I need a relational database that I can host on my own server. Open source is mandatory.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Store structured relational data on a self-managed server.",
+        "taskTypes": [
+          "store-relational-data"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "self_hosted"
+            ],
+            "exclude": [],
+            "strict": true,
+            "evidence": "on my own server"
+          },
+          "openSource": {
+            "value": "required",
+            "strict": true,
+            "evidence": "Open source is mandatory"
+          },
+          "deployment": {
+            "include": [
+              "self_hosted"
+            ],
+            "exclude": [
+              "hosted"
+            ],
+            "strict": true,
+            "evidence": "host on my own server"
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "privacy",
+            "customization"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "no-code-beginner",
+      "category": "capability",
+      "prompt": "I am a beginner and want a no-code way to build a simple website with contact forms.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Build a simple website with contact forms without writing code.",
+        "taskTypes": [
+          "build-a-website"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "web"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "no_code",
+          "expertise": "beginner",
+          "requiredCapabilities": [
+            "website-builder",
+            "form-builder"
+          ],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "ease_of_use"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "api-developer",
+      "category": "capability",
+      "prompt": "I write Python and need to inspect HTTP headers and debug REST API requests.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Debug REST API requests and inspect HTTP headers.",
+        "taskTypes": [
+          "debug-http-requests",
+          "test-rest-apis"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "api"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": "REST API requests"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [
+              "cloud_api"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "code_ok",
+          "expertise": "intermediate",
+          "requiredCapabilities": [
+            "http-request-inspection",
+            "response-inspection"
+          ],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "customization",
+            "reliability"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "background-removal",
+      "category": "capability",
+      "prompt": "I need to remove the background from product photos and export transparent PNG files.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Remove image backgrounds and export transparent PNG files.",
+        "taskTypes": [
+          "remove-image-backgrounds",
+          "edit-images"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [
+            "background-removal",
+            "transparent-png-export"
+          ],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "ease_of_use"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "document-research",
+      "category": "capability",
+      "prompt": "I have research PDFs and want to ask questions about them and summarize the sources with citations.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Research and summarize information from supplied PDF documents with citations.",
+        "taskTypes": [
+          "research-from-sources",
+          "summarize-content"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [
+            "document-question-answering",
+            "source-citations",
+            "summarization"
+          ],
+          "preferredCapabilities": [
+            "pdf-support"
+          ],
+          "excludedCapabilities": [],
+          "priorities": [
+            "reliability"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "local-confidential",
+      "category": "privacy",
+      "prompt": "I need to analyse confidential company documents, and the files must stay on my computer. Do not upload them to a cloud service.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Analyse confidential documents locally without uploading them to cloud services.",
+        "taskTypes": [
+          "analyze-files",
+          "research-from-sources"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "windows"
+            ],
+            "exclude": [
+              "cloud"
+            ],
+            "strict": true,
+            "evidence": "stay on my computer"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [
+              "local_first"
+            ],
+            "exclude": [
+              "hosted",
+              "cloud_api"
+            ],
+            "strict": true,
+            "evidence": "must stay on my computer; do not upload them to a cloud service"
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "privacy"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "either-platform",
+      "category": "platform",
+      "prompt": "A solution that works either in a web browser or as a Windows desktop app would be fine.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Use a solution available through a browser or Windows desktop app.",
+        "taskTypes": [
+          "build-a-website"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "web",
+              "windows"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": "either in a web browser or as a Windows desktop app"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [
+              "hosted",
+              "desktop_app"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": []
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "offline-linux",
+      "category": "deployment",
+      "prompt": "I want an offline-capable desktop application for Linux. It must not depend on a hosted service.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Use an offline-capable Linux desktop application.",
+        "taskTypes": [
+          "assist-with-code"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "linux"
+            ],
+            "exclude": [
+              "cloud"
+            ],
+            "strict": true,
+            "evidence": "for Linux; offline-capable"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [
+              "desktop_app",
+              "local_first"
+            ],
+            "exclude": [
+              "hosted",
+              "cloud_api"
+            ],
+            "strict": true,
+            "evidence": "offline-capable; must not depend on a hosted service"
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "privacy"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "ambiguous-work",
+      "category": "clarification",
+      "prompt": "I need something to manage my work better. What tool should I use?",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "needs_clarification",
+        "goal": "Find a suitable tool to manage the user's work.",
+        "taskTypes": [],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": []
+        },
+        "clarification": {
+          "needed": true,
+          "questions": [
+            {
+              "id": "work-type",
+              "question": "What kind of work do you want to manage?",
+              "reason": "Task and project tracking, team communication, and customer management require different tools.",
+              "options": [
+                "Tasks and projects",
+                "Team communication",
+                "Customers and sales",
+                "Something else"
+              ]
+            }
+          ]
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "ambiguous-budget",
+      "category": "clarification",
+      "prompt": "I want a free tool, but I am not sure whether a limited free plan is enough or whether it must be free forever.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "needs_clarification",
+        "goal": "Find a tool and clarify what free access means for the user.",
+        "taskTypes": [
+          "build-a-website"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": []
+        },
+        "clarification": {
+          "needed": true,
+          "questions": [
+            {
+              "id": "free-definition",
+              "question": "Do you require a completely free product, or is a limited free tier with paid upgrades acceptable?",
+              "reason": "This changes which products are eligible.",
+              "options": [
+                "Completely free",
+                "Free tier is acceptable"
+              ]
+            }
+          ]
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "conflicting-budget",
+      "category": "conflict",
+      "prompt": "The tool must be completely free, but I can pay for a subscription if the best option requires it.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "needs_clarification",
+        "goal": "Find a suitable tool while resolving conflicting budget instructions.",
+        "taskTypes": [
+          "manage-project-tasks"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": "must be completely free; can pay for a subscription"
+          },
+          "platforms": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": []
+        },
+        "clarification": {
+          "needed": true,
+          "questions": [
+            {
+              "id": "budget-conflict",
+              "question": "Is a paid subscription allowed, or must the solution be completely free?",
+              "reason": "The request states both a strict free requirement and willingness to pay.",
+              "options": [
+                "Completely free only",
+                "Paid subscription is acceptable"
+              ]
+            }
+          ]
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "online-store",
+      "category": "basic_intent",
+      "prompt": "Help me launch a small online store. I am comfortable paying for a reliable hosted platform.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Launch a small hosted online store.",
+        "taskTypes": [
+          "build-an-online-store"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "paid_acceptable",
+            "strict": false,
+            "evidence": "comfortable paying"
+          },
+          "platforms": {
+            "include": [
+              "web"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [
+              "hosted"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": "hosted platform"
+          }
+        },
+        "preferences": {
+          "coding": "low_code",
+          "expertise": "beginner",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "reliability",
+            "ease_of_use"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "ai-agent-api",
+      "category": "multi-constraint",
+      "prompt": "I want to build a customer-support AI agent using an API. I can code in Python, and privacy matters more than ease of use.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Build a customer-support AI agent using an API.",
+        "taskTypes": [
+          "build-ai-agents",
+          "integrate-an-llm"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "api"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": "using an API"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [
+              "cloud_api"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "code_ok",
+          "expertise": "intermediate",
+          "requiredCapabilities": [
+            "agent-workflows",
+            "llm-integration"
+          ],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "privacy",
+            "customization"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "spreadsheet-windows",
+      "category": "platform",
+      "prompt": "I need to analyse CSV and Excel spreadsheets on Windows. I would prefer something beginner-friendly.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Analyse CSV and Excel spreadsheets on Windows.",
+        "taskTypes": [
+          "work-with-spreadsheets",
+          "analyze-business-data"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "windows"
+            ],
+            "exclude": [],
+            "strict": true,
+            "evidence": "on Windows"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "no_code",
+          "expertise": "beginner",
+          "requiredCapabilities": [
+            "spreadsheet-analysis",
+            "csv-support"
+          ],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "ease_of_use"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "password-self-host",
+      "category": "privacy",
+      "prompt": "I prefer an open-source password manager that I can self-host, but a reputable hosted option is also acceptable.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Choose an open-source password manager, preferably self-hosted.",
+        "taskTypes": [
+          "manage-passwords"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "preferred",
+            "strict": false,
+            "evidence": "I prefer an open-source password manager"
+          },
+          "deployment": {
+            "include": [
+              "self_hosted"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": "I can self-host"
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "privacy",
+            "reliability"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "android-presentation",
+      "category": "platform",
+      "prompt": "I want to create presentations directly on my Android phone, not on a desktop.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Create presentations on an Android phone.",
+        "taskTypes": [
+          "create-presentations"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "android"
+            ],
+            "exclude": [
+              "windows",
+              "linux",
+              "macos"
+            ],
+            "strict": true,
+            "evidence": "directly on my Android phone, not on a desktop"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [
+              "mobile_app"
+            ],
+            "exclude": [
+              "desktop_app"
+            ],
+            "strict": true,
+            "evidence": "on my Android phone"
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": []
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "website-vs-desktop",
+      "category": "clarification",
+      "prompt": "Build me a website that runs only as a Windows desktop program and never opens in a browser.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "needs_clarification",
+        "goal": "Clarify whether the user needs a website or a native Windows desktop application.",
+        "taskTypes": [
+          "build-a-website"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "windows"
+            ],
+            "exclude": [
+              "web"
+            ],
+            "strict": true,
+            "evidence": "only as a Windows desktop program; never opens in a browser"
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "unknown",
+          "expertise": "unknown",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": []
+        },
+        "clarification": {
+          "needed": true,
+          "questions": [
+            {
+              "id": "web-or-desktop",
+              "question": "Do you need a website accessed in a browser, or a native Windows desktop application?",
+              "reason": "The request calls the solution a website but explicitly excludes browser access.",
+              "options": [
+                "Website in a browser",
+                "Native Windows desktop application"
+              ]
+            }
+          ]
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "simple-open-source-preference",
+      "category": "licensing",
+      "prompt": "Find an easy-to-use note-taking app. Open source would be nice, but it is not essential.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Find an easy-to-use note-taking application.",
+        "taskTypes": [
+          "manage-notes"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "preferred",
+            "strict": false,
+            "evidence": "Open source would be nice, but it is not essential"
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "no_code",
+          "expertise": "beginner",
+          "requiredCapabilities": [],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [],
+          "priorities": [
+            "ease_of_use"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    },
+    {
+      "id": "exclude-capability",
+      "category": "multi-constraint",
+      "prompt": "I need a website builder with custom domains, but I do not want a platform that forces its branding onto my site.",
+      "expected": {
+        "schemaVersion": "1.0",
+        "status": "ready",
+        "goal": "Build a website with a custom domain and without forced platform branding.",
+        "taskTypes": [
+          "build-a-website"
+        ],
+        "constraints": {
+          "budget": {
+            "value": "unknown",
+            "strict": false,
+            "evidence": null
+          },
+          "platforms": {
+            "include": [
+              "web"
+            ],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          },
+          "openSource": {
+            "value": "no_preference",
+            "strict": false,
+            "evidence": null
+          },
+          "deployment": {
+            "include": [],
+            "exclude": [],
+            "strict": false,
+            "evidence": null
+          }
+        },
+        "preferences": {
+          "coding": "low_code",
+          "expertise": "beginner",
+          "requiredCapabilities": [
+            "website-builder",
+            "custom-domain"
+          ],
+          "preferredCapabilities": [],
+          "excludedCapabilities": [
+            "forced-platform-branding"
+          ],
+          "priorities": [
+            "customization"
+          ]
+        },
+        "clarification": {
+          "needed": false,
+          "questions": []
+        },
+        "assumptions": []
+      }
+    }
+  ]
+}
