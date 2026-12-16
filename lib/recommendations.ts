@@ -1,5 +1,5 @@
 import { catalogue } from "@/data/catalogue";
-import { containsSearchPhrase, normalizeSearchText } from "@/lib/search-utils";
+import { containsSearchPhrase } from "@/lib/search-utils";
 import type {
   Budget,
   CatalogueTool,
