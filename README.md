@@ -41,11 +41,15 @@ Open http://localhost:3000.
 
 ## Useful commands
 ```bash
-npm run dev       # Start the development server
-npm run build     # Create a production build
-npm run start     # Serve the production build
-npm run lint      # Run ESLint
+npm run dev              # Start the development server
+npm run search:test      # Check search matching and phrase boundaries
+npm run catalogue:check  # Validate catalogue records and references
+npm run lint             # Run ESLint
+npm run build            # Create a production build
+npm run start            # Serve the production build
 ```
+
+Run the search and catalogue checks after changing recommendation matching or catalogue data. Run lint and build before merging changes.
 
 ## Project structure
 ```
@@ -54,6 +58,8 @@ data/catalogue.ts     Curated product catalogue
 data/CATALOGUE_GUIDE.md
 lib/catalogue-types.ts
 lib/recommendations.ts
+lib/search-utils.ts
+scripts/                Search tests and catalogue validation
 ```
 
 ## Technology
