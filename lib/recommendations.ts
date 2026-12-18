@@ -181,7 +181,10 @@ function humanize(value: string): string {
 
 export function getRecommendations(input: SearchRequirements): Recommendation[] {
   const terms = expandTerms(input.task);
-  const requestedIntents = findIntentMatches(input.task);
+  const requestedIntents = [...new Set([
+    ...findIntentMatches(input.task),
+    ...(input.taskTypes ?? []),
+  ])];
   const normalizedTask = normalize(input.task);
   const inferredBudget: Budget =
     input.budget !== "Any budget"
@@ -206,27 +209,50 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
   const inferredPlatform: Platform =
     input.platform !== "Any platform"
       ? input.platform
-      : /\bwindows\b/.test(normalizedTask)
-        ? "Windows"
-        : /\blinux\b/.test(normalizedTask)
-          ? "Linux"
-          : /\bmac ?os\b/.test(normalizedTask)
-            ? "macOS"
-            : /\bandroid\b/.test(normalizedTask)
-              ? "Android"
-              : /\bios\b/.test(normalizedTask)
-                ? "iOS"
-                : /self[ -]?hosted|on[- ]premises/.test(normalizedTask)
-                  ? "Self-hosted"
-                  : /\bapi\b/.test(normalizedTask)
-                    ? "API"
-                    : "Any platform";
+      : input.aiExtracted
+        ? "Any platform"
+        : /\bwindows\b/.test(normalizedTask)
+          ? "Windows"
+          : /\blinux\b/.test(normalizedTask)
+            ? "Linux"
+            : /\bmac ?os\b/.test(normalizedTask)
+              ? "macOS"
+              : /\bandroid\b/.test(normalizedTask)
+                ? "Android"
+                : /\bios\b/.test(normalizedTask)
+                  ? "iOS"
+                  : /self[ -]?hosted|on[- ]premises/.test(normalizedTask)
+                    ? "Self-hosted"
+                    : /\bapi\b/.test(normalizedTask)
+                      ? "API"
+                      : "Any platform";
+
+  const requiredPlatforms = [...new Set([
+    ...(input.requiredPlatforms ?? []),
+    ...(inferredPlatform !== "Any platform" ? [inferredPlatform] : []),
+  ])];
+  const preferredPlatforms = input.platform === "Any platform"
+    ? (input.preferredPlatforms ?? []).filter((item) => !requiredPlatforms.includes(item))
+    : [];
+  const excludedPlatforms = input.excludedPlatforms ?? [];
+  const requiredDeployments = input.requiredDeployments ?? [];
+  const preferredDeployments = input.preferredDeployments ?? [];
+  const excludedDeployments = input.excludedDeployments ?? [];
+  const requiredCapabilities = input.requiredCapabilities ?? [];
+  const preferredCapabilities = input.preferredCapabilities ?? [];
+  const excludedCapabilities = input.excludedCapabilities ?? [];
+  const requireOpenSource = input.requireOpenSource ??
+    (!input.aiExtracted && (input.preference === "Open source" || /open source|open-source/.test(normalizedTask)));
+  const preferOpenSource = input.preferOpenSource ?? false;
   const results: Recommendation[] = [];
 
   for (const tool of catalogue) {
     if (!isAllowedByBudget(tool, inferredBudget)) continue;
-    if (explicitlyRequiresOpenSource && !tool.openSource) continue;
-    if (inferredPlatform !== "Any platform" && !tool.platforms.includes(inferredPlatform)) continue;
+    if ((explicitlyRequiresOpenSource || requireOpenSource) && !tool.openSource) continue;
+    if (requiredPlatforms.some((required) => !tool.platforms.includes(required))) continue;
+    if (excludedPlatforms.some((excluded) => tool.platforms.includes(excluded))) continue;
+    if (requiredDeployments.some((required) => !tool.deployment.includes(required))) continue;
+    if (excludedDeployments.some((excluded) => tool.deployment.includes(excluded))) continue;
 
     const searchableText = normalize([
       tool.category,
@@ -243,12 +269,28 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
     const exactPhraseMatches = tool.bestFor.filter((phrase) =>
       containsSearchPhrase(input.task, phrase),
     );
+    const matchesCapability = (capability: string) =>
+      containsSearchPhrase(searchableText, capability.replace(/-/g, " "));
+    const matchedRequiredCapabilities = requiredCapabilities.filter(matchesCapability);
+    const matchedPreferredCapabilities = preferredCapabilities.filter(matchesCapability);
+    const matchedExcludedCapabilities = excludedCapabilities.filter(matchesCapability);
+
+    if (matchedRequiredCapabilities.length !== requiredCapabilities.length) continue;
+    if (matchedExcludedCapabilities.length > 0) continue;
+
+    const matchedPreferredPlatforms = preferredPlatforms.filter((item) => tool.platforms.includes(item));
+    const matchedPreferredDeployments = preferredDeployments.filter((item) => tool.deployment.includes(item));
 
     const termScore = Math.min(42, matchedTerms.length * 6);
     const intentScore = Math.min(48, matchedIntents.length * 24);
     const phraseScore = Math.min(20, exactPhraseMatches.length * 10);
     const preference = preferenceBonus(tool, inferredPreference);
-    const score = Math.min(99, termScore + intentScore + phraseScore + preference);
+    const platformBonus = Math.min(8, matchedPreferredPlatforms.length * 4);
+    const deploymentBonus = Math.min(6, matchedPreferredDeployments.length * 3);
+    const capabilityBonus = Math.min(12, matchedPreferredCapabilities.length * 6);
+    const openSourceBonus = preferOpenSource && tool.openSource ? 8 : 0;
+    const score = Math.min(99, termScore + intentScore + phraseScore + preference +
+      platformBonus + deploymentBonus + capabilityBonus + openSourceBonus);
 
     if (score < 12) continue;
 
@@ -264,8 +306,25 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
         ? "Listed as free for the described basic use"
         : "Offers a no-cost tier; check quotas and upgrade conditions");
     }
-    if (inferredPlatform !== "Any platform") {
-      reasons.push("Supports " + inferredPlatform);
+    for (const required of requiredPlatforms) {
+      reasons.push("Supports required platform: " + required);
+    }
+    for (const preferred of matchedPreferredPlatforms) {
+      reasons.push("Also supports preferred platform: " + preferred);
+    }
+    for (const required of requiredDeployments) {
+      reasons.push("Supports required deployment: " + required);
+    }
+    for (const capability of matchedRequiredCapabilities) {
+      reasons.push("Provides required capability: " + capability);
+    }
+    for (const capability of matchedPreferredCapabilities) {
+      reasons.push("Provides preferred capability: " + capability);
+    }
+    if (requireOpenSource || explicitlyRequiresOpenSource) {
+      reasons.push("Matches the required open-source constraint");
+    } else if (preferOpenSource && tool.openSource) {
+      reasons.push("Matches your open-source preference");
     }
     if (inferredPreference !== "No preference" && supportsPreference(tool, inferredPreference)) {
       reasons.push("Matches your " + inferredPreference.toLowerCase() + " preference");
