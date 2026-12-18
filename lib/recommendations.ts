@@ -186,23 +186,23 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
   const inferredBudget: Budget =
     input.budget !== "Any budget"
       ? input.budget
-      : /without spending money|completely free|free only|no budget|zero budget/.test(normalizedTask)
+      : !input.aiExtracted && /without spending money|completely free|free only|no budget|zero budget/.test(normalizedTask)
         ? "Free only"
-        : /free tool|free software|no-cost|no cost/.test(normalizedTask)
+        : !input.aiExtracted && /free tool|free software|no-cost|no cost/.test(normalizedTask)
           ? "Free or freemium"
           : "Any budget";
   const inferredPreference: Preference =
     input.preference !== "No preference"
       ? input.preference
-      : /open source|open-source/.test(normalizedTask)
+      : !input.aiExtracted && /open source|open-source/.test(normalizedTask)
         ? "Open source"
-        : /privacy|offline|local only/.test(normalizedTask)
+        : !input.aiExtracted && /privacy|offline|local only/.test(normalizedTask)
           ? "Privacy focused"
-          : /beginner|easy to use|simple to use/.test(normalizedTask)
+          : !input.aiExtracted && /beginner|easy to use|simple to use/.test(normalizedTask)
             ? "Easy to use"
             : "No preference";
   const explicitlyRequiresOpenSource =
-    input.preference === "Open source" || /open source|open-source/.test(normalizedTask);
+    input.preference === "Open source" || (!input.aiExtracted && /open source|open-source/.test(normalizedTask));
   const inferredPlatform: Platform =
     input.platform !== "Any platform"
       ? input.platform

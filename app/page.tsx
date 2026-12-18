@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { createRecommendationInput } from "@/lib/ai/requirement-adapter";
+import { extractRequirementsInBrowser } from "@/lib/ai/requirement-client";
+import { REQUIREMENT_MODEL_CONFIG } from "@/lib/ai/model-config";
+import type { RequirementExtraction } from "@/lib/ai/requirements";
 import {
   catalogueSize,
   getAllCatalogueTools,
@@ -30,6 +34,11 @@ export default function Home() {
   const [results, setResults] = useState<Recommendation[] | null>(null);
   const [searchedTask, setSearchedTask] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [aiStatus, setAiStatus] = useState("");
+  const [aiError, setAiError] = useState("");
+  const [usedAi, setUsedAi] = useState(false);
+  const [requirementExtraction, setRequirementExtraction] = useState<RequirementExtraction | null>(null);
   const categories = getCatalogueCategories();
   const selectedTools: CatalogueTool[] =
     selectedCategory === "All tools"
@@ -38,18 +47,55 @@ export default function Home() {
         ? getToolsByCategory(selectedCategory)
         : [];
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!task.trim()) return;
+    const prompt = task.trim();
+    if (!prompt || isAnalyzing) return;
 
-    setSearchedTask(task.trim());
-    setResults(getRecommendations({ task: task.trim(), budget, platform, preference }));
+    setSearchedTask(prompt);
+    setResults(null);
+    setAiError("");
+    setAiStatus("Preparing browser AI...");
+    setRequirementExtraction(null);
+    setIsAnalyzing(true);
+
+    try {
+      const extraction = await extractRequirementsInBrowser(prompt, setAiStatus);
+      setRequirementExtraction(extraction);
+      setUsedAi(true);
+
+      if (extraction.status === "needs_clarification") {
+        setAiStatus("A little more detail is needed before matching solutions.");
+        return;
+      }
+
+      const recommendationInput = createRecommendationInput(prompt, extraction, {
+        budget,
+        platform,
+        preference,
+      });
+      setResults(getRecommendations(recommendationInput));
+      setAiStatus("Requirements understood. Recommendations are ranked from the ToolCompass catalogue.");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unknown browser AI error.";
+      setAiError("AI analysis could not be completed (" + message + "). Standard search is being used instead.");
+      setRequirementExtraction(null);
+      setUsedAi(false);
+      setResults(getRecommendations({ task: prompt, budget, platform, preference }));
+      setAiStatus("");
+    } finally {
+      setIsAnalyzing(false);
+    }
   }
 
-function handleExample(example: string) {
-  setTask(example);
-  setResults(null);
-}
+  function handleExample(example: string) {
+    setTask(example);
+    setResults(null);
+    setRequirementExtraction(null);
+    setAiError("");
+    setAiStatus("");
+    setUsedAi(false);
+  }
   return (
     <main className="min-h-screen bg-[#f8fafc] text-slate-900">
       <header className="border-b border-slate-200 bg-white">
@@ -207,9 +253,14 @@ function handleExample(example: string) {
             <textarea
               id="task"
               value={task}
+              disabled={isAnalyzing}
               onChange={(event) => {
                 setTask(event.target.value);
                 setResults(null);
+                setRequirementExtraction(null);
+                setAiError("");
+                setAiStatus("");
+                setUsedAi(false);
               }}
               placeholder="Describe your task, problem or the outcome you want..."
               rows={5}
@@ -277,15 +328,71 @@ function handleExample(example: string) {
 
           <button
             type="submit"
-            disabled={!task.trim()}
+            disabled={!task.trim() || isAnalyzing}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-4 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Find matching solutions <span aria-hidden="true">→</span>
+            {isAnalyzing ? "Understanding your requirements..." : "Understand requirements & find solutions"} <span aria-hidden="true">→</span>
           </button>
           <p className="mt-3 text-center text-xs text-slate-400">
             No account required. Just describe what you need.
           </p>
         </form>
+
+        {isAnalyzing && (
+          <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800" role="status" aria-live="polite">
+            <span className="font-semibold">ToolCompass AI:</span> {aiStatus || "Analysing your request..."}
+            <p className="mt-1 text-xs text-blue-700">
+              The first visit downloads approximately 483–786 MB of model files to your browser. Keep this tab open while it loads.
+            </p>
+          </div>
+        )}
+
+        {aiError && (
+          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
+            {aiError}
+          </div>
+        )}
+
+        {requirementExtraction && (
+          <section className="mt-4 rounded-xl border border-slate-200 bg-white p-5" aria-live="polite">
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">AI requirement analysis</p>
+            <h3 className="mt-1 text-lg font-semibold">What ToolCompass understood</h3>
+            <p className="mt-1 text-xs text-slate-400">Model: {REQUIREMENT_MODEL_CONFIG.displayName} · runs in your browser</p>
+            <p className="mt-2 text-sm leading-6 text-slate-700">{requirementExtraction.goal}</p>
+            <div className="mt-3 flex flex-wrap gap-2 text-xs">
+              {requirementExtraction.taskTypes.map((item) => (
+                <span key={item} className="rounded-full bg-blue-50 px-2.5 py-1 text-blue-700">{item.replace(/-/g, " ")}</span>
+              ))}
+              {requirementExtraction.constraints.budget.value !== "unknown" && (
+                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
+                  Budget: {requirementExtraction.constraints.budget.value.replace(/_/g, " ")}
+                </span>
+              )}
+              {requirementExtraction.constraints.openSource.value !== "no_preference" && (
+                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
+                  Open source: {requirementExtraction.constraints.openSource.value}
+                </span>
+              )}
+              {requirementExtraction.constraints.platforms.include.map((item) => (
+                <span key={item} className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">{item}</span>
+              ))}
+            </div>
+            {requirementExtraction.clarification.needed && (
+              <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-4">
+                <h4 className="font-semibold text-amber-900">A little more detail is needed</h4>
+                <ul className="mt-2 space-y-2 text-sm text-amber-900">
+                  {requirementExtraction.clarification.questions.map((question) => (
+                    <li key={question.id}>
+                      <p className="font-medium">{question.question}</p>
+                      <p className="text-xs text-amber-800">{question.reason}</p>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-xs text-amber-800">Add the missing detail to your request above and submit again.</p>
+              </div>
+            )}
+          </section>
+        )}
 
         <div className="mt-8">
           <p className="mb-3 text-sm font-medium text-slate-500">
@@ -460,9 +567,10 @@ function handleExample(example: string) {
             )}
 
             <p className="mt-4 text-xs leading-5 text-slate-400">
-              Catalogue note: recommendations are generated from structured intents and capability tags,
-              not an AI model. Fit scores are rule-based relevance estimates, not product-quality ratings.
-              Pricing and limits can change; open the linked official pages before choosing.
+              {usedAi
+                ? "AI extracts your requirements in the browser; the deterministic ToolCompass engine filters and ranks catalogue entries. Fit scores are relevance estimates, not product-quality ratings."
+                : "Standard fallback search uses the deterministic ToolCompass matching engine. Fit scores are relevance estimates, not product-quality ratings."}
+              {" "}Pricing and limits can change; open the linked official pages before choosing.
             </p>
           </section>
         )}
