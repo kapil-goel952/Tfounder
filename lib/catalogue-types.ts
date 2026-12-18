@@ -68,6 +68,7 @@ export type SearchRequirements = {
   platform: Platform;
   preference: Preference;
   aiExtracted?: boolean;
+  preferredBudget?: "free_only" | "free_or_freemium";
   taskTypes?: string[];
   requiredPlatforms?: Exclude<Platform, "Any platform">[];
   preferredPlatforms?: Exclude<Platform, "Any platform">[];

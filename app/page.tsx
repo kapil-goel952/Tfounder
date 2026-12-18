@@ -266,6 +266,9 @@ export default function Home() {
               rows={5}
               className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-50"
             />
+            <p className="mt-2 text-xs leading-5 text-slate-400">
+              AI requirement extraction runs in your browser. The first use downloads approximately 483–786 MB; an internet connection is needed for that initial download.
+            </p>
           </div>
 
           <div className="mb-6 grid gap-4 sm:grid-cols-3">

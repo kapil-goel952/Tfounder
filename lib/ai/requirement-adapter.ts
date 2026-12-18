@@ -92,6 +92,10 @@ export function createRecommendationInput(
   return {
     task,
     budget: mapBudget(extraction, manual.budget),
+    preferredBudget: !constraints.budget.strict &&
+      (constraints.budget.value === "free_only" || constraints.budget.value === "free_or_freemium")
+      ? constraints.budget.value
+      : undefined,
     platform: manual.platform,
     preference: inferredPreference,
     aiExtracted: true,

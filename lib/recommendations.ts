@@ -289,8 +289,12 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
     const deploymentBonus = Math.min(6, matchedPreferredDeployments.length * 3);
     const capabilityBonus = Math.min(12, matchedPreferredCapabilities.length * 6);
     const openSourceBonus = preferOpenSource && tool.openSource ? 8 : 0;
+    const budgetPreferenceMatches = input.preferredBudget
+      ? isAllowedByBudget(tool, input.preferredBudget === "free_only" ? "Free only" : "Free or freemium")
+      : false;
+    const budgetPreferenceBonus = budgetPreferenceMatches ? 6 : 0;
     const score = Math.min(99, termScore + intentScore + phraseScore + preference +
-      platformBonus + deploymentBonus + capabilityBonus + openSourceBonus);
+      platformBonus + deploymentBonus + capabilityBonus + openSourceBonus + budgetPreferenceBonus);
 
     if (score < 12) continue;
 
@@ -305,6 +309,8 @@ export function getRecommendations(input: SearchRequirements): Recommendation[] 
       reasons.push(tool.pricing === "Free"
         ? "Listed as free for the described basic use"
         : "Offers a no-cost tier; check quotas and upgrade conditions");
+    } else if (budgetPreferenceMatches) {
+      reasons.push("Matches your preference for free or freemium access");
     }
     for (const required of requiredPlatforms) {
       reasons.push("Supports required platform: " + required);

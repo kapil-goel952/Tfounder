@@ -56,6 +56,10 @@ npm run dev       # Start the development server
 npm run build     # Create a production build
 npm run start     # Serve the production build
 npm run lint      # Run ESLint
+npm run catalogue:check
+npm run ai:requirements:test
+npm run ai:evaluation:check
+npm run ai:adapter:test
 ```
 
 ## Project structure
@@ -65,6 +69,9 @@ data/catalogue.ts     Curated product catalogue
 data/CATALOGUE_GUIDE.md
 lib/catalogue-types.ts
 lib/recommendations.ts
+lib/ai/                 Requirement schema, browser client and adapter
+public/ai/              Browser model worker
+scripts/                Validation and test commands
 ```
 
 ## Technology

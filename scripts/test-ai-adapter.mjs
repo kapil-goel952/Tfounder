@@ -70,6 +70,8 @@ const softExtraction = structuredClone(baseExtraction);
 softExtraction.constraints.platforms.strict = false;
 softExtraction.constraints.deployment.strict = false;
 softExtraction.constraints.openSource.value = "preferred";
+softExtraction.constraints.budget.value = "free_or_freemium";
+softExtraction.constraints.budget.strict = false;
 const softInput = createRecommendationInput(
   "A password manager.",
   softExtraction,
@@ -81,5 +83,6 @@ assert.deepEqual(softInput.requiredDeployments, []);
 assert.deepEqual(softInput.preferredDeployments, ["desktop-app", "mobile-app"]);
 assert.equal(softInput.requireOpenSource, false);
 assert.equal(softInput.preferOpenSource, true);
+assert.equal(softInput.preferredBudget, "free_or_freemium");
 
 console.log("AI recommendation adapter tests passed.");
