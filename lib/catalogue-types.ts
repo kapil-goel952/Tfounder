@@ -67,6 +67,20 @@ export type SearchRequirements = {
   budget: Budget;
   platform: Platform;
   preference: Preference;
+  aiExtracted?: boolean;
+  preferredBudget?: "free_only" | "free_or_freemium";
+  taskTypes?: string[];
+  requiredPlatforms?: Exclude<Platform, "Any platform">[];
+  preferredPlatforms?: Exclude<Platform, "Any platform">[];
+  excludedPlatforms?: Exclude<Platform, "Any platform">[];
+  requiredDeployments?: string[];
+  preferredDeployments?: string[];
+  excludedDeployments?: string[];
+  requiredCapabilities?: string[];
+  preferredCapabilities?: string[];
+  excludedCapabilities?: string[];
+  requireOpenSource?: boolean;
+  preferOpenSource?: boolean;
 };
 
 export type Recommendation = CatalogueTool & {

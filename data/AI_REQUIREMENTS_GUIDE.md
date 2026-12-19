@@ -46,4 +46,10 @@ Run:
 
 The evaluation set covers straightforward requests, strict and soft budgets, multiple platforms, open-source preferences, deployment constraints, capabilities, and ambiguous/conflicting prompts.
 
-No AI model has been selected or validated by this work. Model/runtime benchmarking comes after the evaluation cases are reviewed and agreed upon.
+## Current browser integration
+
+The first integration candidate is `onnx-community/Qwen2.5-0.5B-Instruct`, loaded through Transformers.js `4.3.2` in a dedicated browser Web Worker. WebGPU uses the `q4f16` quantization when available; the worker falls back to WASM with `q4`. Approximate model downloads are 483 MB and 786 MB respectively. Browser caching is enabled, but the first visit still requires an internet connection and a substantial download.
+
+The worker returns JSON only. The main thread validates it with `validateRequirementExtraction` before the recommendation adapter maps it into the deterministic catalogue recommender. Model output is never trusted as product data. On model, runtime, parsing, or validation failure, the UI falls back to the existing rule-based search.
+
+This model/runtime is an initial integration candidate, not a validated final selection. The 26 evaluation cases are human-labelled reference targets and do not demonstrate model accuracy. Benchmark field-level extraction quality, WebGPU/WASM compatibility, memory use, latency, and real-device behaviour before production launch.

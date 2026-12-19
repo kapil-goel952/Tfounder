@@ -10,7 +10,8 @@
     "catalogue:check": "node --experimental-strip-types scripts/validate-catalogue.mjs",
     "search:test": "node --experimental-strip-types scripts/test-search-utils.mjs",
     "ai:requirements:test": "node --experimental-strip-types scripts/test-ai-requirements.mjs",
-    "ai:evaluation:check": "node --experimental-strip-types scripts/test-ai-evaluation.mjs"
+    "ai:evaluation:check": "node --experimental-strip-types scripts/test-ai-evaluation.mjs",
+    "ai:adapter:test": "node --experimental-strip-types scripts/test-ai-adapter.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
