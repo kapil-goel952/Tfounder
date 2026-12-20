@@ -31,6 +31,7 @@ export default function Home() {
   const [budget, setBudget] = useState<Budget>("Any budget");
   const [platform, setPlatform] = useState<Platform>("Any platform");
   const [preference, setPreference] = useState<Preference>("No preference");
+  const [useBrowserAi, setUseBrowserAi] = useState(false);
   const [results, setResults] = useState<Recommendation[] | null>(null);
   const [searchedTask, setSearchedTask] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -55,8 +56,18 @@ export default function Home() {
     setSearchedTask(prompt);
     setResults(null);
     setAiError("");
-    setAiStatus("Preparing browser AI...");
     setRequirementExtraction(null);
+    setUsedAi(false);
+
+    // Keep the lightweight deterministic search as the default path.
+    // The browser model is only loaded after the user explicitly opts in.
+    if (!useBrowserAi) {
+      setResults(getRecommendations({ task: prompt, budget, platform, preference }));
+      setAiStatus("");
+      return;
+    }
+
+    setAiStatus("Preparing browser AI...");
     setIsAnalyzing(true);
 
     try {
@@ -267,8 +278,31 @@ export default function Home() {
               className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-50"
             />
             <p className="mt-2 text-xs leading-5 text-slate-400">
-              AI requirement extraction runs in your browser. The first use downloads approximately 483–786 MB; an internet connection is needed for that initial download.
+              Standard search uses the lightweight ToolCompass catalogue matcher and does not download an AI model.
             </p>
+            <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+              <input
+                type="checkbox"
+                checked={useBrowserAi}
+                onChange={(event) => {
+                  setUseBrowserAi(event.target.checked);
+                  setResults(null);
+                  setRequirementExtraction(null);
+                  setAiError("");
+                  setAiStatus("");
+                  setUsedAi(false);
+                }}
+                className="mt-1 h-4 w-4 accent-blue-600"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-slate-800">
+                  Enable experimental browser AI (optional)
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-slate-600">
+                  Off by default. This downloads approximately 483–786 MB on first use and may consume substantial memory or run slowly on older computers. Enable it only on a capable device.
+                </span>
+              </span>
+            </label>
           </div>
 
           <div className="mb-6 grid gap-4 sm:grid-cols-3">
@@ -334,7 +368,11 @@ export default function Home() {
             disabled={!task.trim() || isAnalyzing}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-4 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isAnalyzing ? "Understanding your requirements..." : "Understand requirements & find solutions"} <span aria-hidden="true">→</span>
+            {isAnalyzing
+              ? "Understanding your requirements..."
+              : useBrowserAi
+                ? "Understand requirements & find solutions"
+                : "Find matching solutions"} <span aria-hidden="true">→</span>
           </button>
           <p className="mt-3 text-center text-xs text-slate-400">
             No account required. Just describe what you need.
