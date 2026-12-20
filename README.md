@@ -16,7 +16,7 @@ ToolCompass is a software and digital-solution discovery platform. Describe the 
 Explore products by category without writing a prompt or depending on an AI model.
 
 ### Describe your task
-The browser AI layer uses Qwen2.5-0.5B-Instruct to extract a structured description of your goal and constraints. A separate deterministic recommendation engine filters and ranks the curated catalogue. If the model cannot load, the original rule-based search remains available.
+Standard search is the default: it runs the deterministic recommendation engine against the curated catalogue and does not download an AI model. An optional experimental browser-AI mode can use Qwen2.5-0.5B-Instruct to extract a structured description of your goal and constraints before the same deterministic engine ranks the catalogue. Browser AI is opt-in because its first download is large and inference can be slow or memory-intensive on lower-powered devices.
 
 ## Recommendation principles
 - Task fit matters more than popularity.
@@ -29,7 +29,7 @@ The browser AI layer uses Qwen2.5-0.5B-Instruct to extract a structured descript
 
 ## Browser AI requirement extraction
 
-The current integration candidate is Qwen2.5-0.5B-Instruct through Transformers.js and ONNX Runtime Web. WebGPU is attempted first, with a WASM fallback. Model weights are downloaded from Hugging Face and cached by the browser; the first download is large (approximately 483 MB for the WebGPU quantization or 786 MB for the WASM quantization). An internet connection is required for the initial download.
+The optional integration candidate is Qwen2.5-0.5B-Instruct through Transformers.js and ONNX Runtime Web. It is not required for the standard search experience. WebGPU is attempted first, with a WASM fallback. Model weights are downloaded from Hugging Face and cached by the browser; the first download is large (approximately 483 MB for the WebGPU quantization or 786 MB for the WASM quantization). An internet connection is required for the initial download.
 
 The model extracts requirements only. It cannot create product recommendations or catalogue facts. Its output is validated against `lib/ai/requirements.ts` before the deterministic recommender receives it. If model loading, inference, or validation fails, ToolCompass falls back to the existing deterministic search.
 
@@ -81,7 +81,7 @@ scripts/                Validation and test commands
 - Tailwind CSS
 
 ## Current limitations
-- Requirement extraction uses a provisional small browser model; extraction accuracy and device compatibility still need benchmarking.
+- Optional requirement extraction uses a provisional browser model; extraction accuracy and device compatibility still need benchmarking.
 - The recommendation engine remains deterministic and catalogue-bound, not an LLM-powered product reasoning system.
 - First-time model downloads are large and browser memory/performance vary by device.
 - Catalogue coverage and evidence depth vary by entry.
