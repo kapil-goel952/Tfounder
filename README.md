@@ -42,6 +42,14 @@ The project is an early-stage prototype. The catalogue is curated and finite; it
 
 See [the catalogue guide](data/CATALOGUE_GUIDE.md) for the data model, pricing semantics and evidence policy.
 
+Additional project guidance:
+- [Search evaluation cases and review procedure](data/search-evaluation/README.md)
+- [Catalogue entry research template](data/catalogue-entry-template.md)
+- [Privacy and data-flow notes](docs/PRIVACY_AND_DATA_FLOW.md)
+- [MVP release readiness checklist](docs/MVP_RELEASE_CHECKLIST.md)
+
+The search evaluation prompts in `data/search-evaluation/cases.json` are human-authored regression targets. They are not a measured benchmark or an exact ranking contract.
+
 ## Run locally
 Requirements: Node.js and npm.
 ```bash
