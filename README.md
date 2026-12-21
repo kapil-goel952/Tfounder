@@ -65,6 +65,8 @@ npm run build     # Create a production build
 npm run start     # Serve the production build
 npm run lint      # Run ESLint
 npm run catalogue:check
+npm run search:test
+npm run search:evaluation:test
 npm run ai:requirements:test
 npm run ai:evaluation:check
 npm run ai:adapter:test
