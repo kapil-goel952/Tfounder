@@ -78,7 +78,10 @@
       "candidateIds": [
         "postman"
       ],
-      "reviewNotes": "Check API request construction and response inspection, not general code editors."
+      "reviewNotes": "Check API request construction and response inspection, not general code editors.",
+      "requiredCapabilities": [
+        "http-request-builder"
+      ]
     },
     {
       "id": "team-messaging",
