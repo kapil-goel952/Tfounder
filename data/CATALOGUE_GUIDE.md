@@ -48,6 +48,8 @@ Research snapshot: **13 December 2026**. This is the first expanded application 
 - **Open source**: no software licence subscription, but self-hosting, compute, backup, or support can still cost money.
 - **Mixed**: materially different modes exist (for example, free self-hosted edition plus paid hosted service).
 
+For user filters, **Free only** accepts entries whose pricing profile is exactly Free; a Freemium or Mixed product does not qualify merely because it has a free tier. **Free or freemium** accepts Free entries plus Freemium/Mixed entries explicitly marked with a free plan. An Open source licence is a separate dimension and does not automatically mean hosted use or infrastructure has zero cost.
+
 Never infer an INR amount from a USD/EUR price. Preserve the source currency and billing cadence. GST, regional taxes, seat requirements, credits, usage caps, trials, and future scheduled price changes must be recorded explicitly when verified. A plan price without its unit/billing period is not a usable price.
 
 ## Recommendation behaviour in v2
