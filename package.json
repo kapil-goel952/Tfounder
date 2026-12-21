@@ -12,7 +12,9 @@
     "ai:requirements:test": "node --experimental-strip-types scripts/test-ai-requirements.mjs",
     "ai:evaluation:check": "node --experimental-strip-types scripts/test-ai-evaluation.mjs",
     "ai:adapter:test": "node --experimental-strip-types scripts/test-ai-adapter.mjs",
-    "search:evaluation:test": "node --experimental-strip-types scripts/test-search-evaluation.mjs"
+    "search:evaluation:test": "node --experimental-strip-types scripts/test-search-evaluation.mjs",
+    "security:config:test": "node --experimental-strip-types scripts/test-security-config.mjs",
+    "security:audit": "npm audit --audit-level=high"
   },
   "dependencies": {
     "next": "16.5.3",
