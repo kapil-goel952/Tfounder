@@ -66,7 +66,7 @@ const intentRules: Array<{ intent: string; phrases: string[] }> = [
   { intent: "edit-images", phrases: ["edit an image", "edit a photo", "image editing", "retouch photos", "remove image background", "remove background"] },
   { intent: "remove-image-backgrounds", phrases: ["remove the background", "background remover", "make background transparent", "cut out an object"] },
   { intent: "edit-photos", phrases: ["edit photos", "photo editor", "retouch a photo", "enhance a photo"] },
-  { intent: "create-concept-art", phrases: ["create concept art", "digital painting", "draw digital art", "make an illustration", "draw digital illustrations"] },
+  { intent: "create-concept-art", phrases: ["create concept art", "concept art", "digital painting", "draw digital art", "make an illustration", "draw digital illustrations"] },
   { intent: "generate-images-via-api", phrases: ["image generation api", "generate images through an api", "text to image api"] },
   { intent: "generate-text-via-api", phrases: ["text generation api", "llm api", "generate text through an api", "chat completions api"] },
   { intent: "process-audio-via-api", phrases: ["speech to text api", "transcribe audio", "audio transcription", "text to speech api"] },
