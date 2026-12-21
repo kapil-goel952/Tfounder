@@ -79,7 +79,7 @@ lib/catalogue-types.ts
 lib/recommendations.ts
 lib/ai/                 Requirement schema, browser client and adapter
 public/ai/              Browser model worker
-scripts/                Validation and test commands
+scripts/                Validation and test commands, including search regression evaluation
 ```
 
 ## Technology
