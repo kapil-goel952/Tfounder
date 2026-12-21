@@ -42,6 +42,7 @@ export default function Home() {
   const [aiError, setAiError] = useState("");
   const [usedAi, setUsedAi] = useState(false);
   const [requirementExtraction, setRequirementExtraction] = useState<RequirementExtraction | null>(null);
+  const [comparisonIds, setComparisonIds] = useState<string[]>([]);
   const categories = getCatalogueCategories();
   const selectedTools: CatalogueTool[] =
     selectedCategory === "All tools"
@@ -50,12 +51,34 @@ export default function Home() {
         ? getToolsByCategory(selectedCategory)
         : [];
 
+  const comparedTools = results?.filter((tool) => comparisonIds.includes(tool.id)) ?? [];
+  const comparisonRows: Array<{ label: string; value: (tool: CatalogueTool) => string }> = [
+    { label: "Product type", value: (tool) => tool.productType },
+    { label: "Pricing model", value: (tool) => tool.pricing },
+    { label: "Free tier", value: (tool) => tool.hasFreePlan ? "Available" : "Not listed" },
+    { label: "Open source", value: (tool) => tool.openSource ? "Yes" : "No" },
+    { label: "Platforms", value: (tool) => tool.platforms.join(", ") },
+    { label: "Deployment", value: (tool) => tool.deployment.join(", ") },
+    { label: "Skill level", value: (tool) => tool.expertise },
+    { label: "Strengths", value: (tool) => tool.strengths.join(" · ") },
+    { label: "Limitations", value: (tool) => tool.limitations.join(" · ") },
+  ];
+
+  function toggleComparison(toolId: string) {
+    setComparisonIds((current) => {
+      if (current.includes(toolId)) return current.filter((id) => id !== toolId);
+      if (current.length >= 3) return current;
+      return [...current, toolId];
+    });
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const prompt = task.trim();
     if (!prompt || isAnalyzing) return;
 
     setSearchedTask(prompt);
+    setComparisonIds([]);
     setResults(null);
     setAiError("");
     setRequirementExtraction(null);
@@ -102,6 +125,7 @@ export default function Home() {
   }
 
   function handleExample(example: string) {
+    setComparisonIds([]);
     setSelectedCommonNeedId(null);
     setTask(example);
     setResults(null);
@@ -113,6 +137,7 @@ export default function Home() {
   function handleCommonNeed(need: CommonNeed) {
     if (isAnalyzing) return;
     const prompt = need.prompt;
+    setComparisonIds([]);
 
     // A common-need shortcut always uses the lightweight catalogue matcher.
     setUseBrowserAi(false);
@@ -319,6 +344,7 @@ export default function Home() {
               disabled={isAnalyzing}
               onChange={(event) => {
                 setSelectedCommonNeedId(null);
+                setComparisonIds([]);
                 setTask(event.target.value);
                 setResults(null);
                 setRequirementExtraction(null);
@@ -523,6 +549,71 @@ export default function Home() {
               </span>
             </div>
 
+            {comparisonIds.length > 0 && (
+              <section className="mb-6 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6" aria-label="Product comparison">
+                <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h4 className="text-lg font-bold text-slate-900">Compare selected solutions</h4>
+                    <p className="mt-1 text-xs leading-5 text-slate-500">
+                      {comparisonIds.length} of 3 selected. Choose at least two results to compare their features and trade-offs.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setComparisonIds([])}
+                    className="text-xs font-semibold text-blue-600 hover:text-blue-800"
+                  >
+                    Clear selection
+                  </button>
+                </div>
+                {comparedTools.length >= 2 ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+                      <caption className="sr-only">Side-by-side comparison of selected ToolCompass results</caption>
+                      <thead>
+                        <tr className="border-b border-slate-200">
+                          <th scope="col" className="w-36 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Criteria</th>
+                          {comparedTools.map((tool) => (
+                            <th key={tool.id} scope="col" className="min-w-48 px-3 py-3 align-top font-semibold text-slate-900">
+                              <span className="block">{tool.name}</span>
+                              <span className="mt-1 block text-xs font-normal text-slate-500">{tool.score}/99 relevance estimate</span>
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {comparisonRows.map((row) => (
+                          <tr key={row.label} className="border-b border-slate-100">
+                            <th scope="row" className="px-3 py-3 align-top text-xs font-semibold text-slate-500">{row.label}</th>
+                            {comparedTools.map((tool) => (
+                              <td key={tool.id} className="px-3 py-3 align-top text-xs leading-5 text-slate-700">{row.value(tool)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                        <tr>
+                          <th scope="row" className="px-3 py-3 align-top text-xs font-semibold text-slate-500">Official links</th>
+                          {comparedTools.map((tool) => (
+                            <td key={tool.id} className="px-3 py-3 align-top text-xs leading-5">
+                              <a href={tool.url} target="_blank" rel="noreferrer" className="font-semibold text-blue-600 hover:text-blue-800">Website ↗</a>
+                              <span className="mx-2 text-slate-300">·</span>
+                              <a href={tool.pricingUrl} target="_blank" rel="noreferrer" className="font-semibold text-slate-600 hover:text-slate-800">Pricing ↗</a>
+                            </td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <p className="rounded-lg bg-blue-50 px-4 py-3 text-sm text-blue-800">
+                    Select one more solution from the results below to see a side-by-side comparison.
+                  </p>
+                )}
+                <p className="mt-3 text-[11px] leading-5 text-slate-400">
+                  This comparison summarizes catalogue records, not independent product testing. Check linked official pages for current plan details.
+                </p>
+              </section>
+            )}
+
             {results.length > 0 ? (
               <div className="space-y-4">
                 {results.map((tool, index) => (
@@ -593,7 +684,16 @@ export default function Home() {
                           {tool.platforms.join(" · ")}
                         </span>
                       </div>
-                      <div className="flex flex-wrap gap-4 text-sm font-semibold">
+                      <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => toggleComparison(tool.id)}
+                          disabled={!comparisonIds.includes(tool.id) && comparisonIds.length >= 3}
+                          aria-pressed={comparisonIds.includes(tool.id)}
+                          className="font-semibold text-blue-600 hover:text-blue-800 disabled:cursor-not-allowed disabled:text-slate-300"
+                        >
+                          {comparisonIds.includes(tool.id) ? "Remove comparison" : "Add to comparison"}
+                        </button>
                         <a
                           href={tool.url}
                           target="_blank"
