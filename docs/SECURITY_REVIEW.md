@@ -10,7 +10,7 @@
 - Disable the X-Powered-By response header.
 - Restrict scripts, connections, workers, frames, objects, forms, images, and fonts through a Content Security Policy. The policy allows the pinned jsDelivr Transformers.js runtime and Hugging Face model asset hosts required by the optional browser-AI feature.
 - Add automated tests for the security-header configuration.
-- Add a high-severity dependency audit to CI and Dependabot update configuration.
+- Add a high-severity dependency audit and a security-header regression test to CI, plus weekly Dependabot update configuration.
 - Pin GitHub Actions dependencies to immutable commit SHAs and retain read-only repository permissions in the quality workflow.
 - Add a responsible vulnerability disclosure policy.
 
@@ -40,7 +40,7 @@ Review repository Actions settings to restrict allowed actions to trusted publis
 
 ## Release checks still required
 
-- Run the repository quality workflow and review the dependency audit result.
+- Run the repository quality workflow and review the dependency audit result, including any transitive or development-tool findings.
 - Test the deployed response headers, not just the Next.js configuration.
 - Test the standard-search path and optional AI worker under the enforced CSP in the target browsers.
 - Review deployment provider, CDN, DNS, TLS, logs, and environment settings.
