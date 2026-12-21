@@ -12,6 +12,7 @@ This checklist is intended to prevent a successful build from being mistaken for
 - [ ] Filters enforce strict budget, platform, and licensing requirements.
 - [ ] Users can open official product and pricing sources.
 - [ ] The UI distinguishes relevance estimates from quality ratings.
+- [ ] Visitors can compare at least two recommendations side by side and see their trade-offs.
 
 ## Catalogue quality
 

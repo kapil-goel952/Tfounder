@@ -11,10 +11,14 @@
     "search:test": "node --experimental-strip-types scripts/test-search-utils.mjs",
     "ai:requirements:test": "node --experimental-strip-types scripts/test-ai-requirements.mjs",
     "ai:evaluation:check": "node --experimental-strip-types scripts/test-ai-evaluation.mjs",
-    "ai:adapter:test": "node --experimental-strip-types scripts/test-ai-adapter.mjs"
+    "ai:adapter:test": "node --experimental-strip-types scripts/test-ai-adapter.mjs",
+    "search:evaluation:test": "node --experimental-strip-types scripts/test-search-evaluation.mjs",
+    "security:config:test": "node --experimental-strip-types scripts/test-security-config.mjs",
+    "security:audit": "npm audit --audit-level=high",
+    "common-needs:test": "node --experimental-strip-types scripts/test-common-needs.mjs"
   },
   "dependencies": {
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -24,7 +28,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
-    "eslint-config-next": "16.5.1",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

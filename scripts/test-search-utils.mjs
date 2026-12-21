@@ -8,5 +8,8 @@ assert.equal(containsSearchPhrase("Create a landing page for my app", "landing p
 assert.equal(containsSearchPhrase("Create a landing-page for my app", "landing page"), true);
 assert.equal(containsSearchPhrase("   ", "api"), false);
 assert.equal(containsSearchPhrase("I need an API", "   "), false);
+assert.equal(containsSearchPhrase("I want to draw digital illustrations and create concept art.", "concept art"), true);
+assert.equal(containsSearchPhrase("I use node.js every day.", "node.js"), true);
+assert.equal(containsSearchPhrase("I need an API.", "api"), true);
 
 console.log("Search utility tests passed.");

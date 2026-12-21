@@ -1,5 +1,5 @@
-import { catalogue } from "@/data/catalogue";
-import { containsSearchPhrase } from "@/lib/search-utils";
+import { catalogue } from "../data/catalogue.ts";
+import { containsSearchPhrase } from "./search-utils.ts";
 import type {
   Budget,
   CatalogueTool,
@@ -58,15 +58,15 @@ const synonyms: Record<string, string[]> = {
 };
 
 const intentRules: Array<{ intent: string; phrases: string[] }> = [
-  { intent: "build-a-website", phrases: ["build a website", "create a website", "make a website", "website builder", "landing page", "portfolio site"] },
+  { intent: "build-a-website", phrases: ["build a website", "create a website", "make a website", "website builder", "landing page", "portfolio site", "portfolio website", "personal website"] },
   { intent: "deploy-web-apps", phrases: ["deploy my app", "deploy a website", "host my app", "publish my website", "deploy next.js", "deploy react"] },
-  { intent: "assist-with-code", phrases: ["help me code", "write code", "coding assistant", "debug code", "explain code", "programming help"] },
+  { intent: "assist-with-code", phrases: ["help me code", "write code", "coding assistant", "debug code", "explain code", "programming help", "write and debug code", "help me write code"] },
   { intent: "research-a-topic", phrases: ["research a topic", "find information", "research online", "find sources", "compare tools", "current information"] },
   { intent: "work-with-pdf-files", phrases: ["pdf", "pdf files", "edit pdf", "merge pdf", "compress pdf", "convert pdf"] },
   { intent: "edit-images", phrases: ["edit an image", "edit a photo", "image editing", "retouch photos", "remove image background", "remove background"] },
   { intent: "remove-image-backgrounds", phrases: ["remove the background", "background remover", "make background transparent", "cut out an object"] },
   { intent: "edit-photos", phrases: ["edit photos", "photo editor", "retouch a photo", "enhance a photo"] },
-  { intent: "create-concept-art", phrases: ["create concept art", "digital painting", "draw digital art", "make an illustration"] },
+  { intent: "create-concept-art", phrases: ["create concept art", "concept art", "digital painting", "draw digital art", "make an illustration", "draw digital illustrations"] },
   { intent: "generate-images-via-api", phrases: ["image generation api", "generate images through an api", "text to image api"] },
   { intent: "generate-text-via-api", phrases: ["text generation api", "llm api", "generate text through an api", "chat completions api"] },
   { intent: "process-audio-via-api", phrases: ["speech to text api", "transcribe audio", "audio transcription", "text to speech api"] },
@@ -77,7 +77,7 @@ const intentRules: Array<{ intent: string; phrases: string[] }> = [
   { intent: "containerize-applications", phrases: ["containerize an app", "create docker containers", "package app in docker"] },
   { intent: "deploy-ml-models", phrases: ["deploy a machine learning model", "host an ml model", "serve model predictions"] },
   { intent: "build-ai-workflows", phrases: ["build an ai workflow", "connect ai models in a workflow", "visual ai workflow builder"] },
-  { intent: "research-from-sources", phrases: ["research from documents", "ask questions about pdf", "study from notes", "summarize my sources"] },
+  { intent: "research-from-sources", phrases: ["research from documents", "ask questions about pdf", "study from notes", "summarize my sources", "study from pdf", "study from my pdfs", "ask questions using documents", "ask questions about documents"] },
   { intent: "write-and-edit-text", phrases: ["write an essay", "write an email", "improve my writing", "write content", "draft text", "rewrite this"] },
   { intent: "summarize-content", phrases: ["summarize", "summary", "make a summary", "shorten this"] },
   { intent: "analyze-files", phrases: ["analyze files", "analyze a document", "analyze spreadsheet", "read this file"] },
@@ -89,11 +89,11 @@ const intentRules: Array<{ intent: string; phrases: string[] }> = [
   { intent: "manage-project-tasks", phrases: ["manage tasks", "project board", "kanban", "track project"] },
   { intent: "automate-workflows", phrases: ["automate workflow", "automate tasks", "connect apps", "no code automation"] },
   { intent: "host-video-meetings", phrases: ["video meeting", "online meeting", "video conference", "online class"] },
-  { intent: "message-a-team", phrases: ["team chat", "team messaging", "chat with team", "work communication"] },
+  { intent: "message-a-team", phrases: ["team chat", "team messaging", "chat with team", "work communication", "place to chat", "chat and share work updates"] },
   { intent: "test-rest-apis", phrases: ["test api", "test rest api", "send http request", "api testing", "inspect an api response"] },
   { intent: "debug-http-requests", phrases: ["debug http request", "inspect http headers", "troubleshoot an api request", "debug an endpoint"] },
   { intent: "query-sql-databases", phrases: ["write sql queries", "query a sql database", "run sql", "explore database records"] },
-  { intent: "build-an-app-backend", phrases: ["backend for app", "build a backend", "app backend", "authentication database"] },
+  { intent: "build-an-app-backend", phrases: ["backend for app", "build a backend", "app backend", "authentication database", "backend with authentication", "authentication and a database for my app"] },
   { intent: "store-relational-data", phrases: ["relational database", "sql database", "store structured data", "postgres database"] },
   { intent: "train-machine-learning-models", phrases: ["train ai model", "train machine learning", "build neural network", "deep learning"] },
   { intent: "analyze-business-data", phrases: ["business dashboard", "data analytics", "business intelligence", "visualize data", "bi report"] },
@@ -123,19 +123,17 @@ function expandTerms(task: string): Set<string> {
   return terms;
 }
 
-function findIntentMatches(task: string): string[] {
+export function getMatchedIntentsForTask(task: string): string[] {
   const normalizedTask = normalize(task);
   return intentRules
     .filter((rule) => rule.phrases.some((phrase) => containsSearchPhrase(normalizedTask, phrase)))
     .map((rule) => rule.intent);
 }
 
-function isAllowedByBudget(tool: CatalogueTool, budget: Budget): boolean {
+export function isAllowedByBudget(tool: CatalogueTool, budget: Budget): boolean {
   if (budget === "Free only") {
-    return (
-      tool.pricing === "Free" ||
-      ((tool.pricing === "Freemium" || tool.pricing === "Mixed") && tool.hasFreePlan)
-    );
+    // A free tier with paid upgrades is not a genuinely free-only product.
+    return tool.pricing === "Free";
   }
 
   if (budget === "Free or freemium") {
@@ -182,7 +180,7 @@ function humanize(value: string): string {
 export function getRecommendations(input: SearchRequirements): Recommendation[] {
   const terms = expandTerms(input.task);
   const requestedIntents = [...new Set([
-    ...findIntentMatches(input.task),
+    ...getMatchedIntentsForTask(input.task),
     ...(input.taskTypes ?? []),
   ])];
   const normalizedTask = normalize(input.task);

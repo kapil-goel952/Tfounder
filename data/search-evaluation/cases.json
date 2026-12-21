@@ -1,14 +1,20 @@
 {
   "datasetVersion": "1.0",
-  "purpose": "A small, human-authored baseline for reviewing deterministic catalogue search. Candidate IDs are relevance checks, not guaranteed rankings.",
+  "purpose": "A human-authored regression baseline for deterministic catalogue search. Candidate IDs are relevant-result checks, not guaranteed rankings; the no-match case checks abstention when the catalogue has no credible fit.",
   "cases": [
     {
       "id": "free-personal-website",
       "category": "website",
       "prompt": "I want to build a personal portfolio website without spending money.",
       "expectedIntent": "build-a-website",
-      "constraints": { "budget": "Free only", "platform": "Any platform", "preference": "No preference" },
-      "candidateIds": ["github-pages"],
+      "constraints": {
+        "budget": "Free only",
+        "platform": "Any platform",
+        "preference": "No preference"
+      },
+      "candidateIds": [
+        "github-pages"
+      ],
       "reviewNotes": "A free static-site host should remain eligible; paid-only products must not appear."
     },
     {
@@ -16,8 +22,17 @@
       "category": "developer",
       "prompt": "Help me write and debug code for a small application.",
       "expectedIntent": "assist-with-code",
-      "constraints": { "budget": "Any budget", "platform": "Any platform", "preference": "No preference" },
-      "candidateIds": ["github-copilot", "cursor", "chatgpt", "claude"],
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Any platform",
+        "preference": "No preference"
+      },
+      "candidateIds": [
+        "github-copilot",
+        "cursor",
+        "chatgpt",
+        "claude"
+      ],
       "reviewNotes": "Several types of coding assistance may be relevant; compare their actual fit rather than assuming one winner."
     },
     {
@@ -25,8 +40,14 @@
       "category": "research",
       "prompt": "I want to study from my PDFs and ask questions using the documents I provide.",
       "expectedIntent": "research-from-sources",
-      "constraints": { "budget": "Any budget", "platform": "Any platform", "preference": "No preference" },
-      "candidateIds": ["notebooklm"],
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Any platform",
+        "preference": "No preference"
+      },
+      "candidateIds": [
+        "notebooklm"
+      ],
       "reviewNotes": "Prioritize source-grounded document workflows over generic chat assistants."
     },
     {
@@ -34,8 +55,14 @@
       "category": "design",
       "prompt": "Find an open-source photo editor for editing pictures on Linux.",
       "expectedIntent": "edit-photos",
-      "constraints": { "budget": "Any budget", "platform": "Linux", "preference": "Open source" },
-      "candidateIds": ["gimp"],
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Linux",
+        "preference": "Open source"
+      },
+      "candidateIds": [
+        "gimp"
+      ],
       "reviewNotes": "Open-source and Linux constraints are strict; do not include proprietary web-only editors."
     },
     {
@@ -43,17 +70,32 @@
       "category": "developer",
       "prompt": "I need to send HTTP requests and test REST API endpoints.",
       "expectedIntent": "test-rest-apis",
-      "constraints": { "budget": "Any budget", "platform": "Any platform", "preference": "No preference" },
-      "candidateIds": ["postman"],
-      "reviewNotes": "Check API request construction and response inspection, not general code editors."
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Any platform",
+        "preference": "No preference"
+      },
+      "candidateIds": [
+        "postman"
+      ],
+      "reviewNotes": "Check API request construction and response inspection, not general code editors.",
+      "requiredCapabilities": [
+        "http-request-builder"
+      ]
     },
     {
       "id": "team-messaging",
       "category": "collaboration",
       "prompt": "Our small team needs a place to chat and share work updates.",
       "expectedIntent": "message-a-team",
-      "constraints": { "budget": "Any budget", "platform": "Any platform", "preference": "No preference" },
-      "candidateIds": ["slack"],
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Any platform",
+        "preference": "No preference"
+      },
+      "candidateIds": [
+        "slack"
+      ],
       "reviewNotes": "The result should support team communication rather than personal note-taking."
     },
     {
@@ -61,8 +103,14 @@
       "category": "design",
       "prompt": "I want to draw digital illustrations and create concept art.",
       "expectedIntent": "create-concept-art",
-      "constraints": { "budget": "Any budget", "platform": "Any platform", "preference": "No preference" },
-      "candidateIds": ["krita"],
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Any platform",
+        "preference": "No preference"
+      },
+      "candidateIds": [
+        "krita"
+      ],
       "reviewNotes": "Distinguish illustration and painting tools from photo retouching software."
     },
     {
@@ -70,17 +118,33 @@
       "category": "security",
       "prompt": "I need a password manager that works on Windows and Android.",
       "expectedIntent": "manage-passwords",
-      "constraints": { "budget": "Any budget", "platform": "Any platform", "preference": "No preference" },
-      "candidateIds": ["bitwarden"],
-      "reviewNotes": "Confirm both requested platforms are supported by the catalogue record."
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Any platform",
+        "preference": "No preference"
+      },
+      "candidateIds": [
+        "bitwarden"
+      ],
+      "reviewNotes": "Confirm both requested platforms are supported by the catalogue record.",
+      "requiredPlatforms": [
+        "Windows",
+        "Android"
+      ]
     },
     {
       "id": "open-source-app-backend",
       "category": "developer",
       "prompt": "I need an open-source backend with authentication and a database for my app.",
       "expectedIntent": "build-an-app-backend",
-      "constraints": { "budget": "Any budget", "platform": "Any platform", "preference": "Open source" },
-      "candidateIds": ["supabase"],
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Any platform",
+        "preference": "Open source"
+      },
+      "candidateIds": [
+        "supabase"
+      ],
       "reviewNotes": "The candidate should cover backend functionality and the open-source constraint."
     },
     {
@@ -88,9 +152,27 @@
       "category": "data",
       "prompt": "I need a relational SQL database to store structured application data.",
       "expectedIntent": "store-relational-data",
-      "constraints": { "budget": "Any budget", "platform": "Any platform", "preference": "No preference" },
-      "candidateIds": ["postgresql"],
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Any platform",
+        "preference": "No preference"
+      },
+      "candidateIds": [
+        "postgresql"
+      ],
       "reviewNotes": "Check database capability rather than returning spreadsheet or BI products."
+    },
+    {
+      "id": "unsupported-teleportation-request",
+      "category": "no_strong_match",
+      "prompt": "I need a tool for quantum teleportation of physical materials between distant galaxies.",
+      "expectedNoMatch": true,
+      "constraints": {
+        "budget": "Any budget",
+        "platform": "Any platform",
+        "preference": "No preference"
+      },
+      "reviewNotes": "The catalogue has no evidence-backed match for this unsupported request; return no strong recommendation instead of inventing a fit."
     }
   ]
 }
