@@ -29,7 +29,7 @@ assert.equal(values.get("strict-transport-security"), "max-age=31536000");
 const policy = values.get("content-security-policy");
 const directives = new Map(
   policy.split(";").map((part) => {
-    const [name, ...sources] = part.trim().split(/\\s+/);
+    const [name, ...sources] = part.trim().split(/\s+/);
     return [name, sources];
   }),
 );
