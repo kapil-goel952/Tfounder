@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { commonNeeds, type CommonNeed } from "@/data/common-needs";
 import { createRecommendationInput } from "@/lib/ai/requirement-adapter";
 import { extractRequirementsInBrowser } from "@/lib/ai/requirement-client";
 import { REQUIREMENT_MODEL_CONFIG } from "@/lib/ai/model-config";
@@ -35,6 +36,7 @@ export default function Home() {
   const [results, setResults] = useState<Recommendation[] | null>(null);
   const [searchedTask, setSearchedTask] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedCommonNeedId, setSelectedCommonNeedId] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [aiStatus, setAiStatus] = useState("");
   const [aiError, setAiError] = useState("");
@@ -100,6 +102,7 @@ export default function Home() {
   }
 
   function handleExample(example: string) {
+    setSelectedCommonNeedId(null);
     setTask(example);
     setResults(null);
     setRequirementExtraction(null);
@@ -107,6 +110,23 @@ export default function Home() {
     setAiStatus("");
     setUsedAi(false);
   }
+  function handleCommonNeed(need: CommonNeed) {
+    if (isAnalyzing) return;
+    const prompt = need.prompt;
+
+    // A common-need shortcut always uses the lightweight catalogue matcher.
+    setUseBrowserAi(false);
+    setTask(prompt);
+    setSearchedTask(prompt);
+    setSelectedCommonNeedId(need.id);
+    setSelectedCategory(null);
+    setResults(getRecommendations({ task: prompt, budget, platform, preference }));
+    setRequirementExtraction(null);
+    setAiError("");
+    setAiStatus("");
+    setUsedAi(false);
+  }
+
   return (
     <main className="min-h-screen bg-[#f8fafc] text-slate-900">
       <header className="border-b border-slate-200 bg-white">
@@ -253,6 +273,38 @@ export default function Home() {
           )}
         </section>
 
+        <section className="mb-12">
+          <div className="mb-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+              Start with a typical task
+            </p>
+            <h3 className="mt-1 text-2xl font-bold">Common needs</h3>
+            <p className="mt-1 text-sm leading-6 text-slate-500">
+              Choose a starting point to see matching solutions from the catalogue. These shortcuts use standard search and do not download an AI model.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {commonNeeds.map((need) => {
+              const isSelected = selectedCommonNeedId === need.id;
+              return (
+                <button
+                  key={need.id}
+                  type="button"
+                  disabled={isAnalyzing}
+                  aria-pressed={isSelected}
+                  onClick={() => handleCommonNeed(need)}
+                  className={"rounded-xl border p-4 text-left transition disabled:cursor-not-allowed disabled:opacity-50 " + (isSelected
+                    ? "border-blue-400 bg-blue-50 ring-2 ring-blue-100"
+                    : "border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/50")}
+                >
+                  <span className="block text-sm font-semibold text-slate-900">{need.label}</span>
+                  <span className="mt-2 block text-xs leading-5 text-slate-500">{need.description}</span>
+                  <span className="mt-3 block text-xs font-semibold text-blue-600">Find solutions →</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
         <form
           onSubmit={handleSubmit}
           className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/50 sm:p-8"
