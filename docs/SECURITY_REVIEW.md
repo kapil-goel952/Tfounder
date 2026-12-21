@@ -14,6 +14,18 @@
 - Pin GitHub Actions dependencies to immutable commit SHAs and retain read-only repository permissions in the quality workflow.
 - Add a responsible vulnerability disclosure policy.
 
+## Vendor advisories and release references
+
+- [Next.js December 2026 security release (15 December 2026)](https://nextjs.org/blog/december-2026-security-release)
+- [GHSA-4f2j-f7g9-g3gf: platform credential disclosure via Server Action redirect chains](https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf)
+- [GHSA-rq6j-fh97-5944: unsafe distDir exposes private build artifacts](https://github.com/vercel/next.js/security/advisories/GHSA-rq6j-fh97-5944)
+- [GHSA-88fg-wmqf-r2vf: automatic HEAD handling denial of service](https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf)
+- [GHSA-8887-pcm3-cj28: TIFF image optimisation denial of service](https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28)
+- [GHSA-7v27-pfr2-q832: extreme-aspect-ratio PNG image optimisation denial of service](https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832)
+- [GHSA-v7pf-f7p7-pj9g: cross-origin link prefetch XSS](https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g)
+
+The December release identifies 16.5.2 as the patched version for the affected 16.5.1 line; the project uses the later 16.5.3 patch release. Recheck the official release page before future upgrades because this record is a dated snapshot.
+
 ## Important CSP trade-off
 
 The current static Next.js application requires inline hydration scripts and styles, so the policy includes `'unsafe-inline'` for scripts and styles. It does **not** allow unrestricted `'unsafe-eval'`. This is a practical baseline, not a nonce-based strict CSP. A nonce-based CSP would require a different request/rendering strategy and should be evaluated separately rather than added without testing the effect on static rendering.
