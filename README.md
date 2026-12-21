@@ -18,6 +18,9 @@ Explore products by category without writing a prompt or depending on an AI mode
 ### Describe your task
 Standard search is the default: it runs the deterministic recommendation engine against the curated catalogue and does not download an AI model. An optional experimental browser-AI mode can use Qwen2.5-0.5B-Instruct to extract a structured description of your goal and constraints before the same deterministic engine ranks the catalogue. Browser AI is opt-in because its first download is large and inference can be slow or memory-intensive on lower-powered devices.
 
+### Compare recommendations
+Select up to three results and compare product type, pricing model, free-tier availability, open-source status, supported platforms, deployment options, skill level, strengths and limitations side by side. Comparison values are catalogue summaries, not independent product-test results.
+
 ### Start from a common need
 Choose a curated task such as building a free portfolio, studying from documents, testing an API, or setting up an app backend. Each shortcut runs the standard deterministic matcher against the same catalogue; it does not trigger a model download. These are editorial starting points, not popularity rankings or usage statistics.
 
