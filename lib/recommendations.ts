@@ -130,12 +130,10 @@ export function getMatchedIntentsForTask(task: string): string[] {
     .map((rule) => rule.intent);
 }
 
-function isAllowedByBudget(tool: CatalogueTool, budget: Budget): boolean {
+export function isAllowedByBudget(tool: CatalogueTool, budget: Budget): boolean {
   if (budget === "Free only") {
-    return (
-      tool.pricing === "Free" ||
-      ((tool.pricing === "Freemium" || tool.pricing === "Mixed") && tool.hasFreePlan)
-    );
+    // A free tier with paid upgrades is not a genuinely free-only product.
+    return tool.pricing === "Free";
   }
 
   if (budget === "Free or freemium") {
