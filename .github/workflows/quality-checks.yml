@@ -1,0 +1,51 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build
+
+      - name: Validate catalogue
+        run: npm run catalogue:check
+
+      - name: Test search utilities
+        run: npm run search:test
+
+      - name: Evaluate recommendation engine
+        run: npm run search:evaluation:test
+
+      - name: Test AI requirement schema
+        run: npm run ai:requirements:test
+
+      - name: Check AI evaluation dataset
+        run: npm run ai:evaluation:check
+
+      - name: Test AI recommendation adapter
+        run: npm run ai:adapter:test
