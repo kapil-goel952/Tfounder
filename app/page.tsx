@@ -318,6 +318,7 @@ export default function Home() {
               value={task}
               disabled={isAnalyzing}
               onChange={(event) => {
+                setSelectedCommonNeedId(null);
                 setTask(event.target.value);
                 setResults(null);
                 setRequirementExtraction(null);
