@@ -52,6 +52,9 @@ jobs:
       - name: Evaluate recommendation engine
         run: npm run search:evaluation:test
 
+      - name: Test common-need shortcuts
+        run: npm run common-needs:test
+
       - name: Test AI requirement schema
         run: npm run ai:requirements:test
 
