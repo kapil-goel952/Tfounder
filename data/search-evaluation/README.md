@@ -4,7 +4,7 @@ This folder contains a small regression set of natural-language prompts for revi
 
 ## Dataset
 
-`cases.json` currently covers ten representative tasks across website building, developer workflows, research, design, collaboration, security, and data.
+`cases.json` currently covers eleven representative tasks across website building, developer workflows, research, design, collaboration, security, and data.
 
 Each case records:
 
