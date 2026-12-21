@@ -18,6 +18,9 @@ Explore products by category without writing a prompt or depending on an AI mode
 ### Describe your task
 Standard search is the default: it runs the deterministic recommendation engine against the curated catalogue and does not download an AI model. An optional experimental browser-AI mode can use Qwen2.5-0.5B-Instruct to extract a structured description of your goal and constraints before the same deterministic engine ranks the catalogue. Browser AI is opt-in because its first download is large and inference can be slow or memory-intensive on lower-powered devices.
 
+### Start from a common need
+Choose a curated task such as building a free portfolio, studying from documents, testing an API, or setting up an app backend. Each shortcut runs the standard deterministic matcher against the same catalogue; it does not trigger a model download. These are editorial starting points, not popularity rankings or usage statistics.
+
 ## Recommendation principles
 - Task fit matters more than popularity.
 - Pricing and open-source licensing are represented separately.
@@ -40,13 +43,15 @@ Run the browser AI in a modern browser with WebGPU where available. WASM/CPU fal
 ## Current project status
 The project is an early-stage prototype. The catalogue is curated and finite; it is not a live index of every available product. Pricing, plan limits, features and regional availability can change, so check the linked official sources before making a purchase or deployment decision.
 
-See [the catalogue guide](data/CATALOGUE_GUIDE.md) for the data model, pricing semantics and evidence policy.
+See [the catalogue guide](data/CATALOGUE_GUIDE.md) for the data model, pricing semantics and evidence policy. The curated starting prompts live in [data/common-needs.ts](data/common-needs.ts).
 
 Additional project guidance:
 - [Search evaluation cases and review procedure](data/search-evaluation/README.md)
 - [Catalogue entry research template](data/catalogue-entry-template.md)
 - [Privacy and data-flow notes](docs/PRIVACY_AND_DATA_FLOW.md)
 - [MVP release readiness checklist](docs/MVP_RELEASE_CHECKLIST.md)
+- [Security hardening review](docs/SECURITY_REVIEW.md)
+- [Vulnerability disclosure policy](SECURITY.md)
 
 The search evaluation prompts in `data/search-evaluation/cases.json` are human-authored regression targets. They are not a measured benchmark or an exact ranking contract.
 
@@ -67,6 +72,9 @@ npm run lint      # Run ESLint
 npm run catalogue:check
 npm run search:test
 npm run search:evaluation:test
+npm run common-needs:test
+npm run security:config:test
+npm run security:audit
 npm run ai:requirements:test
 npm run ai:evaluation:check
 npm run ai:adapter:test
