@@ -4,6 +4,7 @@ import { performance } from "node:perf_hooks";
 import {
   getCatalogueToolById,
   getMatchedIntentsForTask,
+  isAllowedByBudget,
   getRecommendations,
 } from "../lib/recommendations.ts";
 
@@ -24,8 +25,10 @@ function assertBudgetConstraint(results, budget, caseId) {
   if (budget !== "Free only" && budget !== "Free or freemium") return;
 
   for (const result of results) {
-    const eligible = result.pricing === "Free" ||
-      ((result.pricing === "Freemium" || result.pricing === "Mixed") && result.hasFreePlan);
+    const eligible = budget === "Free only"
+      ? result.pricing === "Free"
+      : result.pricing === "Free" ||
+        ((result.pricing === "Freemium" || result.pricing === "Mixed") && result.hasFreePlan);
     assert.ok(eligible, `${caseId}: ${result.name} violates the "${budget}" budget constraint.`);
   }
 }
@@ -71,6 +74,15 @@ function assertCapabilityConstraints(results, requiredCapabilities, excludedCapa
     }
   }
 }
+
+// Guard against confusing a free tier with a fully free product.
+const fullyFreeTool = getCatalogueToolById("github-pages");
+const freemiumTool = getCatalogueToolById("chatgpt");
+assert.ok(fullyFreeTool, "The free-only regression fixture must exist.");
+assert.ok(freemiumTool, "The freemium regression fixture must exist.");
+assert.equal(isAllowedByBudget(fullyFreeTool, "Free only"), true);
+assert.equal(isAllowedByBudget(freemiumTool, "Free only"), false);
+assert.equal(isAllowedByBudget(freemiumTool, "Free or freemium"), true);
 
 const maxDurationMs = Number(process.env.SEARCH_EVALUATION_MAX_MS ?? "2000");
 assert.ok(Number.isFinite(maxDurationMs) && maxDurationMs > 0, "SEARCH_EVALUATION_MAX_MS must be a positive number.");
