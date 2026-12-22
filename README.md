@@ -66,6 +66,10 @@ npm run dev
 ```
 Open http://localhost:3000.
 
+## Kubernetes learning lab
+
+The repository includes a local Kubernetes learning setup for ToolCompass. It is intended for learning Pods, Deployments, Services, probes, logs and rollouts on Minikube; it is not a public production deployment. See [the Kubernetes learning lab](docs/KUBERNETES_LEARNING.md) for prerequisites, architecture and guided PowerShell commands. The lab uses a small container image because Kubernetes runs container images.
+
 ## Useful commands
 ```bash
 npm run dev       # Start the development server
@@ -94,6 +98,8 @@ lib/recommendations.ts
 lib/ai/                 Requirement schema, browser client and adapter
 public/ai/              Browser model worker
 scripts/                Validation, security, and regression test commands
+k8s/                    Local Kubernetes manifests for the learning lab
+Dockerfile              Production-mode container image for the Kubernetes lab
 ```
 
 ## Technology
